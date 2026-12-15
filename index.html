@@ -118,7 +118,8 @@
         <div id="listView">
             <div class="import-hint hidden" id="legacyRecordBanner"></div>
             <div class="toolbar">
-                <input type="text" id="searchInput" placeholder="🔍 搜索客户/业务员/VENDOR..." oninput="renderList()">
+                <input type="text" id="searchInput" placeholder="🔍 搜索关键词，或直接说人话再点 AI搜索（如：去年迪拜客户的铣刀）" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){runAiSearch();}" style="min-width:300px;">
+                <button class="btn btn-primary btn-sm" id="aiSearchBtn" onclick="runAiSearch()" title="用一句话描述要找的内容，AI会帮你拆成筛选条件">🤖 AI搜索</button>
                 <select id="filterYear" onchange="renderList()"><option value="">全部年份</option></select>
                 <select id="filterSource" onchange="renderList()">
                     <option value="">全部来源</option>
@@ -133,6 +134,7 @@
                 <button class="btn btn-outline" onclick="openStatsModal()">📈 汇总统计</button>
                 <button class="btn btn-primary" onclick="openOrderDetail(null)">➕ 手动添加合伙人订单</button>
             </div>
+            <div id="aiFilterBar" style="background:#eef6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#1e3a8a;display:none;align-items:center;gap:10px;flex-wrap:wrap;"></div>
             <div class="table-wrapper">
                 <table class="list-table">
                     <thead>
@@ -1031,6 +1033,141 @@
             return o.source === 'auto' && o.currency === undefined;
         }
 
+        // ====== AI搜索：AI只把一句话拆成筛选条件，真正的筛选在本地用你自己的数据完成（订单数据不会发给AI）======
+        let aiFilter = null;
+        const AI_CFG = {
+            name: '财务系统', noun: '收款记录',
+            customerHint: '客户简称或名称；',
+            keywordHint: '产品大类、业务员/合伙人、VENDOR、收款账户、提现账户、币种、备注等内容关键词。',
+            hay: o => `${o.customerCompany || ''} ${o.salesperson || ''} ${o.vendor || ''} ${o.product || ''} ${o.receivingAccount || ''} ${o.withdrawAccount || ''} ${o.currency || ''} ${o.remark || ''}`,
+            custHay: o => `${o.customerCompany || ''}`,
+            dates: [{ key: 'pay', label: '收款日期', get: o => o.date }],
+            flags: [
+                { key: 'completed', label: '已完结', desc: '说"已完结"为true，"未完结"为false', test: o => !!o.completed },
+                { key: 'split', label: '利润已分配', desc: '说"已分配"为true，"未分配/没分钱"为false', test: o => !!o.profitSplit },
+                { key: 'newCustomer', label: '新客户', desc: '说"新客户"为true，"老客户"为false', test: (o, c) => !!effectiveIsNewCustomer(o, c.fy) },
+                { key: 'manual', label: '合伙人订单', desc: '说"合伙人订单/手动添加的"为true，"系统订单"为false', test: o => o.source === 'manual' }
+            ],
+            items: null,
+            ctx: () => ({ fy: computeFirstYearByCustomer() })
+        };
+
+        function aiMatch(o, f, ctx) {
+            let hay = AI_CFG.hay(o).toLowerCase();
+            if (f.customers.length) {
+                let ch = AI_CFG.custHay(o).toLowerCase();
+                if (!f.customers.some(c => ch.includes(c.toLowerCase()))) return false;
+            }
+            for (let group of f.keywords) {
+                if (!group.some(w => hay.includes(String(w).toLowerCase()))) return false;
+            }
+            for (let d of AI_CFG.dates) {
+                let r = f.dates[d.key] || {};
+                let v = d.get(o) || '';
+                if (r.from && v < r.from) return false;
+                if (r.to && v > r.to) return false;
+            }
+            for (let fl of AI_CFG.flags) {
+                let want = f.flags[fl.key];
+                if (want === true && !fl.test(o, ctx)) return false;
+                if (want === false && fl.test(o, ctx)) return false;
+            }
+            return true;
+        }
+
+        function aiPreviewHtml(o, words) {
+            if (!AI_CFG.items || !words || !words.length) return '';
+            let items = AI_CFG.items(o) || [];
+            let ws = words.map(w => String(w).toLowerCase());
+            let text = it => `${it.name || ''} ${it.size || ''}`.toLowerCase();
+            let hit = items.filter(it => ws.some(w => text(it).includes(w)));
+            let show = (hit.length ? hit : items).slice(0, 3);
+            if (!show.length) return '';
+            let rows = show.map(it => `<div>${escapeHtml([it.name, it.size].filter(Boolean).join(' · '))}${it.qty ? ' ×' + escapeHtml(it.qty) : ''}</div>`).join('');
+            let total = hit.length ? hit.length : items.length;
+            let more = total > show.length ? `<div>…等${total}条</div>` : '';
+            return `<div style="font-size:0.75rem;color:#64748b;margin-top:4px;line-height:1.5;">${rows}${more}</div>`;
+        }
+
+        function aiDescribe(f) {
+            let parts = [];
+            if (f.customers.length) parts.push('客户/地区：' + f.customers.join(' 或 '));
+            f.keywords.forEach(g => parts.push('内容：' + g.join(' / ')));
+            AI_CFG.dates.forEach(d => { let r = f.dates[d.key] || {}; if (r.from || r.to) parts.push(`${d.label}：${r.from || '不限'} ~ ${r.to || '不限'}`); });
+            AI_CFG.flags.forEach(fl => { let v = f.flags[fl.key]; if (v === true) parts.push(fl.label); else if (v === false) parts.push('非' + fl.label); });
+            return parts.join('　｜　') || '没有识别出具体条件';
+        }
+
+        function aiShowBar(f) {
+            let bar = document.getElementById('aiFilterBar');
+            if (!bar) return;
+            if (!f) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+            bar.style.display = 'flex';
+            bar.innerHTML = `<span>🤖 AI理解为：<b>${escapeHtml(aiDescribe(f))}</b></span><span style="color:#64748b;">理解不对？改一改描述再搜一次</span><button class="btn btn-outline btn-sm" onclick="aiClear()">✕ 清除</button>`;
+        }
+
+        function aiClear() { aiFilter = null; aiShowBar(null); renderList(); }
+
+        function onSearchInput() {
+            // 继续打字就回到普通关键词搜索
+            if (aiFilter) { aiFilter = null; aiShowBar(null); }
+            renderList();
+        }
+
+        async function runAiSearch() {
+            let q = (document.getElementById('searchInput').value || '').trim();
+            if (!q) { showToast('先在搜索框里写一句话描述要找的内容', 'error'); return; }
+            let btn = document.getElementById('aiSearchBtn');
+            btn.disabled = true; btn.innerText = '🤖 搜索中...';
+            try {
+                let dateRules = AI_CFG.dates.map(d => `${d.key}From/${d.key}To：${d.label}范围，格式YYYY-MM-DD`).join('；');
+                let flagRules = AI_CFG.flags.map(fl => `${fl.key}：${fl.desc}`).join('\n  ');
+                let jsonShape = `{"customers":[],"keywords":[[]],${AI_CFG.dates.map(d => `"${d.key}From":"","${d.key}To":""`).join(',')}${AI_CFG.dates.length ? ',' : ''}"flags":{${AI_CFG.flags.map(fl => `"${fl.key}":null`).join(',')}}}`;
+                let systemPrompt = `你是外贸公司「${AI_CFG.name}」的搜索助手。今天是 ${getToday()}。
+用户会用一句话描述想找的${AI_CFG.noun}。请把它拆成筛选条件，只返回JSON，不要任何多余文字或markdown：
+${jsonShape}
+规则：
+- customers：${AI_CFG.customerHint}可中英文都写，如["迪拜","Dubai","UAE"]；没提就留空数组。
+- keywords：${AI_CFG.keywordHint}外层数组每一项是一个必须同时满足的条件，内层数组是这个条件的同义词/中英文写法（命中任意一个即可）。例如"3mm铣刀"→[["铣刀","end mill","milling"],["3mm","D3","3.0"]]。没有就留空数组。
+- 日期：${dateRules}。按今天推算（"去年"=上一个自然年，"上个月"=上一个自然月，"最近三个月"等）；没提就留空字符串。
+- flags：只有用户明确提到才填true/false，没提一律null。
+  ${flagRules}
+- 不要编造用户没说的条件。`;
+                let res = await fetch(`${WORKER_URL}/ai/parse-rfq`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Access-Token': ACCESS_TOKEN },
+                    body: JSON.stringify({ systemPrompt, userMessage: q })
+                });
+                let data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'AI服务出错');
+                let raw = String(data.text || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+                let parsed = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+                let strs = a => (Array.isArray(a) ? a : []).map(x => String(x).trim()).filter(Boolean);
+                let isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+                let f = {
+                    customers: strs(parsed.customers),
+                    keywords: (Array.isArray(parsed.keywords) ? parsed.keywords : []).map(g => strs(Array.isArray(g) ? g : [g])).filter(g => g.length),
+                    dates: {}, flags: {}
+                };
+                AI_CFG.dates.forEach(d => { f.dates[d.key] = { from: isDate(parsed[d.key + 'From']) ? parsed[d.key + 'From'] : '', to: isDate(parsed[d.key + 'To']) ? parsed[d.key + 'To'] : '' }; });
+                let pf = parsed.flags || {};
+                AI_CFG.flags.forEach(fl => { f.flags[fl.key] = pf[fl.key] === true ? true : (pf[fl.key] === false ? false : null); });
+                let empty = !f.customers.length && !f.keywords.length
+                    && AI_CFG.dates.every(d => !f.dates[d.key].from && !f.dates[d.key].to)
+                    && AI_CFG.flags.every(fl => f.flags[fl.key] === null);
+                if (empty) throw new Error('没有从这句话里识别出筛选条件');
+                aiFilter = f;
+                aiShowBar(f);
+                renderList();
+            } catch (e) {
+                // AI不可用时退回普通关键词搜索，不会搜不出东西
+                aiFilter = null; aiShowBar(null); renderList();
+                showToast('AI搜索没成功（' + e.message + '），已改用普通关键词搜索', 'error');
+            } finally {
+                btn.disabled = false; btn.innerText = '🤖 AI搜索';
+            }
+        }
+
         function renderList() {
             populateListFilters();
             let kw = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
@@ -1053,14 +1190,19 @@
             }
 
             // 已删除的记录一律不显示（软删除仍然保留在数据里，只是没有任何入口能在界面上看到）
+            let aiCtx = AI_CFG.ctx();
+            let previewWords = aiFilter ? aiFilter.keywords.flat() : (kw ? kw.split(/\s+/).filter(Boolean) : []);
             let filtered = financeOrders.filter(o => {
                 if (o.deleted) return false;
                 if (sourceFilter && o.source !== sourceFilter) return false;
                 if (unsplitOnly && o.profitSplit) return false;
                 if (yearFilter && (o.date || '').slice(0, 4) !== yearFilter) return false;
-                if (kw) {
-                    let hay = `${o.customerCompany || ''} ${o.salesperson || ''} ${o.vendor || ''}`.toLowerCase();
-                    if (!hay.includes(kw)) return false;
+                if (aiFilter) {
+                    if (!aiMatch(o, aiFilter, aiCtx)) return false;
+                } else if (kw) {
+                    // 多个关键词用空格分开，需全部命中；范围含客户、单号、品名、尺寸、备注等
+                    let hay = AI_CFG.hay(o).toLowerCase();
+                    if (!kw.split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false;
                 }
                 return true;
             });
