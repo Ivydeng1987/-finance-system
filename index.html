@@ -1,13 +1,13 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SUNLIT · 财务工作台 8.3</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SUNLIT · 财务工作台 8.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#193046;font:14px/1.6 system-ui,"Microsoft YaHei";font-variant-numeric:tabular-nums}header{background:#153248;color:#fff;padding:17px 4%;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header b{font-size:19px;letter-spacing:1px}header span{margin-right:auto;color:#bfede2}main{margin:24px auto;width:94%;max-width:1650px}h1,h2,h3,p{margin:8px 0 14px}h2{font-size:21px}button,input,select,textarea{font:inherit;padding:8px 11px;border:1px solid #cedae0;border-radius:7px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:550;color:#194963;white-space:nowrap}button:hover{border-color:#118576;color:#117568}button:disabled{opacity:.45;cursor:default}.main{background:#076c61;color:white;border-color:#076c61}.main:hover{background:#08574f;color:white}.danger,.neg{color:#ac4331}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.fill{flex:1;min-width:190px}.card,dialog{background:white;border:1px solid #dde6ea;border-radius:13px;padding:19px;box-shadow:0 3px 13px #1d455007}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:12px 0}.grid input,.grid select,textarea{display:block;width:100%}label,small,.sub{color:#526b7d;font-size:13px}label input,label select{color:#193046;margin-top:4px}.grid .card b{display:block;font-size:21px;letter-spacing:-.5px;margin:6px 0;overflow-wrap:anywhere}.accent{border-top:3px solid #088172}.scroll{overflow:auto;max-height:62vh}table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #e4ebef}th{position:sticky;top:0;background:#edf3f6;color:#40596b;font-size:13px}tbody tr:hover{background:#f6fbfb}td button{padding:4px 9px}dialog{margin:auto;width:min(1110px,96vw);max-height:94vh;color:inherit;padding:24px}dialog::backdrop{background:#0e253a99}.close{float:right}.note,.pill{background:#e4f4f0;color:#086258;padding:9px;border-radius:8px}.pill{padding:4px 8px;font-size:12px}.warn{color:#8a4c09;background:#fff0d8;padding:9px;border-radius:7px}.compact input{width:130px}.compact input[type=date]{width:155px}#login{margin:15vh auto;width:min(420px,94vw);padding:30px}#login input,#login button{width:100%;margin-top:15px}#demo{background:#ffebc5;color:#754207;text-align:center}#demo:empty{display:none}summary{cursor:pointer;font-weight:600}details{margin:10px 0}pre{white-space:pre-wrap}#report{overflow-wrap:anywhere}body:not(.private) .priv{display:none!important}
 fieldset{border:0;padding:0;min-width:0}input[type=checkbox]{width:17px;height:17px}label{overflow-wrap:anywhere}input{max-width:100%}</style>
 <div id="demo"></div><form id="login" class="card"><h2>SUNLIT　财务工作台</h2>账本独立验证 · 15 分钟无操作自动锁定<input id="pwd" type="password" autocomplete="current-password" required placeholder="财务访问密码"><button class="main">登录</button></form>
-<div hidden id="app"><header><b>SUNLIT　/　财务 8.3</b><span id="sync"></span><button id="retry" hidden onclick="save()">重试</button><button onclick="backup()">完整备份</button><button onclick="restore()">恢复预览</button><button onclick="lock()">锁定</button></header>
+<div hidden id="app"><header><b>SUNLIT　/　财务 8.4</b><span id="sync"></span><button id="retry" hidden onclick="save()">重试</button><button onclick="backup()">完整备份</button><button onclick="restore()">恢复预览</button><button onclick="lock()">锁定</button></header>
 <main><div class="row"><h2 class="fill">经营总览 · 2027年起</h2><label><input type="checkbox" id="history82" onchange="reset()"> 显示历史记录（只读）</label><select id="period" onchange="render()"><option value="">全部期间</option></select><button onclick="privacy()">显示 / 隐藏分配明细</button><button class="main" onclick="annual8()">年度分配汇总</button></div>
 <div class="grid" id="metrics"></div><div id="money" class="note"></div>
-<div class="row"><button class="main" onclick="sources()">从 PI / 合作采购建账</button><button onclick="edit()">＋ 手动记账</button><button onclick="reconcileView82()">核对出货对账</button><button onclick="aiReceipt()">AI 收款</button><button id="agencyOpen83" onclick="agencyOpen83()">代收款台账</button><button onclick="expenses()">经营费用</button><button onclick="batch()">批量分配</button><button onclick="stats()">经营分析</button><button onclick="importX()">Excel 导入</button><button onclick="exportX()">导出 Excel</button><button onclick="audit()">变更记录</button></div>
-<div class="card"><div class="row"><input id="q" class="fill" placeholder="客户、PI、产品、供应商、备注等关键词" oninput="render()"><button onclick="searchAI()">AI 搜索</button><select id="status" onchange="render()"><option value="">全部状态</option><option>待收款</option><option>待结汇</option><option>待核</option><option>待分配</option><option>已分配</option><option>零利润</option><option>亏损</option><option>已删除</option></select><button onclick="reset()">清空筛选</button></div><p id="scope" class="sub"></p><div id="list"></div></div>
+<div class="row"><button class="main" onclick="sources()">从 PI / 合作采购建账</button><button onclick="edit()">＋ 手动记账</button><button onclick="manualCarry84()">手动登记期初收款</button><button onclick="reconcileView82()">核对出货对账</button><button onclick="aiReceipt()">AI 收款</button><button id="agencyOpen83" onclick="agencyOpen83()">代收款台账</button><button onclick="expenses()">经营费用</button><button onclick="batch()">批量分配</button><button onclick="stats()">经营分析</button><button onclick="importX()">Excel 导入</button><button onclick="exportX()">导出 Excel</button><button onclick="audit()">变更记录</button></div>
+<div class="card"><div class="row"><input id="q" class="fill" placeholder="客户、PI、产品、供应商、备注等关键词" oninput="render()"><button onclick="searchAI()">AI 搜索</button><select id="status" onchange="render()"><option value="">全部状态</option><option>待收款</option><option>待结汇</option><option>期初款结清</option><option>待核</option><option>待分配</option><option>已分配</option><option>零利润</option><option>亏损</option><option>已删除</option></select><button onclick="reset()">清空筛选</button></div><p id="scope" class="sub"></p><div id="list"></div></div>
 </main></div>
 <dialog id="modal"><button class="close" onclick="closeM()">关闭</button><div id="box"></div></dialog><input type="file" hidden id="file">
 <script>/* xlsx-js-style 1.2.0-beta @ 2022-04-05T01:40:48.447Z */
@@ -18,6 +18,7 @@ const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,
 const cents=x=>Math.sign(+x||0)*Math.round(Math.abs(+x||0)*100+1e-7),yuan=x=>(x/100).toFixed(2),fmt=x=>(x/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),sum=(a,f)=>a.reduce((s,i)=>s+f(i),0),cash=x=>has(x)&&Number.isFinite(+x)&&Math.abs(+x)<=1e11&&+x>=0&&Math.abs(+x*100-Math.round(+x*100))<.001;
 const active=()=>db.financeOrders.filter(o=>!o.deleted),find=id=>db.financeOrders.find(o=>o.id===id),inMonth=(o,m=val('period'))=>!m||String(o.date).startsWith(m);
 const btn=(text,fn,cl='')=>'<button class="'+cl+'" onclick="'+esc(fn)+'">'+esc(text)+'</button>',table=(h,rows)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p>当前没有符合条件的记录</p>')+'</div>',field=(id,label,v='',type='text')=>'<label>'+esc(label)+'<input id="'+id+'" type="'+type+'" value="'+esc(v)+'"></label>',select=(id,label,a,v)=>'<label>'+label+'<select id="'+id+'">'+a.map(t=>'<option '+(t===v?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>',card=(label,v,desc='')=>'<div class="card accent"><small>'+esc(label)+'</small><b>'+esc(v)+'</b><small>'+esc(desc)+'</small></div>';
+let financeReady84=false;
 let db,rev,pw='',busy=false,pending=false,timer,priv=false,draft,session=0,dirty=false,liveReconcile82=null;
 const demo=!!window.sample8,key=demo?'test8':'sunlit-fin8-pending',base='https://sunlit-proxy.ivy-3fc.workers.dev/f8';
 function pop(title,html){$('box').innerHTML='<h2>'+esc(title)+'</h2>'+html;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
@@ -25,7 +26,7 @@ function closeM(){if(dirty&&!confirm('放弃未保存的编辑？'))return;dirty
 $('modal').oncancel=e=>{e.preventDefault();closeM()};
 function touch(){clearTimeout(timer);if(pw)timer=setTimeout(lock,900000)}
 for(let event of ['pointerdown','keydown','scroll'])document.addEventListener(event,touch);
-function lock(){session++;clearTimeout(timer);pw='';priv=false;document.body.classList.remove('private');$('modal').close();$('box').replaceChildren();$('app').hidden=true;$('login').hidden=false;$('pwd').value='';$('q').value='';dirty=false;draft=null;db=null;liveReconcile82=null;agencyMonth83='';$('history82').checked=false;for(let id of ["metrics","money","list","scope","period"])$(id).replaceChildren();pool=choices=aiRow=wb8=staged=proposals=null;stagedAgency83=[];agencyMonth83=''}
+function lock(){financeReady84=false;session++;clearTimeout(timer);pw='';priv=false;document.body.classList.remove('private');$('modal').close();$('box').replaceChildren();$('app').hidden=true;$('login').hidden=false;$('pwd').value='';$('q').value='';dirty=false;draft=null;db=null;liveReconcile82=null;agencyMonth83='';$('history82').checked=false;for(let id of ["metrics","money","list","scope","period"])$(id).replaceChildren();pool=choices=aiRow=wb8=staged=proposals=null;stagedAgency83=[];agencyMonth83=''}
 async function api(path,body,method=body?'POST':'GET'){
  let s=session,r=await fetch(base+path,{method,headers:{'Content-Type':'application/json','X-Finance-Password':encodeURIComponent(pw)},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(25000)});
  let j=await r.json();if(s!==session)throw Error('已锁定');if(!r.ok)throw Error(j.error||'读取失败');return j
@@ -36,7 +37,7 @@ function backup(){if(confirm('完整备份含内部利润、账户及分配信�
 $('login').onsubmit=async e=>{
  e.preventDefault();pw=$('pwd').value;$('pwd').value='';$('login').querySelector('button').disabled=true;
  try{let j=await api('/book');if(!j.revision||!Array.isArray(j.data.financeOrders))throw Error('财务数据格式异常');
- rev=j.revision;db=j.data;pending=false;let cache=demo?null:JSON.parse(localStorage.getItem(key)||'null');
+ rev=j.revision;db=j.data;financeReady84=j.financeSchema===84;pending=false;let cache=demo?null:JSON.parse(localStorage.getItem(key)||'null');
  if(cache){if(JSON.stringify(cache.data)===JSON.stringify(db))localStorage.removeItem(key);
  else if(cache.revision===rev&&confirm('恢复上次未同步副本？核对后点重试。')){db=cache.data;pending=true}
  else{download(cache.data,'pending-finance.json');if(!confirm('已请求导出待同步副本。请确认已保存，继续使用云端版本？'))return lock();localStorage.removeItem(key)}}
@@ -80,6 +81,7 @@ function calc(o){
  let c=o.currency||'',r=o.receipts5||[],local=c==='CNY',net=sum(r,i=>cents(i.net)),converted=sum(r,i=>local||has(i.cny)?cents(i.net):0),got=sum(r,i=>cents(local?i.net:i.cny)),diff=cents(o.orderAmount)-net,fees=cents(o.procurementCost)+cents(o.freight)+cents(o.otherFee),gross=got-fees;
  const v82=current82(o);let split=o.isPartnerOrder?Number(o.share8??50):0,ext=Math.sign(gross)*Math.round(Math.abs(gross)*split/100),company=gross-ext,half=Math.trunc(company/2),rest=company-half;
  if(v82)({ext,company,half,rest}=split82(gross,o.sourceType8==='合作'));
+ if(opening84(o))return {gross:0,company:0,half:0,rest:0,ext:0,got,net,diff,converted,fees:0,state:!net||diff>0&&!o.closed8?'待收款':net!==converted?'待结汇':'期初款结清',legacy:false,adjust:false,ready:false};
  let legacy=!Array.isArray(o.receipts5),adjust=has(o.profitOverride),checked=o.checked8&&o.completed&&['自营','合作'].includes(o.sourceType8)&&!!c&&cash(o.orderAmount)&&[o.procurementCost,o.freight,o.otherFee].every(cash)&&(!adjust||!!o.overrideReason8)&&(!v82||!adjust&&o.isPartnerOrder===(o.sourceType8==='合作')&&(o.sourceType8!=='合作'||Number(o.share8??50)===50));
  let state=legacy?'待核':!net||diff!==0&&!o.closed8?'待收款':net!==converted?'待结汇':!checked?'待核':o.profitSplit?'已分配':company<0?'亏损':company===0?'零利润':'待分配';
  if(adjust&&!v82){company=cents(o.profitOverride);ext=gross-company;half=Math.trunc(company/2);rest=company-half;if(state==='待分配'||state==='亏损'||state==='零利润')state=company>0?'待分配':company<0?'亏损':'零利润'}
@@ -98,18 +100,24 @@ function reset(){$('q').value='';$('status').value='';$('period').value='';rende
 function yearMap(){let m=new Map;for(let o of active().filter(visible82)){let y=o.date?.slice(0,4);if(y&&(!m.has(o.customerCompany)||m.get(o.customerCompany)>y))m.set(o.customerCompany,y)}return m}
 function filtered(){
  let q=val('q').toLowerCase().split(/\s+/),st=val('status');
- return db.financeOrders.filter(o=>visible82(o)&&!!o.deleted===(st==='已删除')&&inMonth(o)&&(!st||st==='已删除'||calc(o).state===st)&&q.every(w=>[o.customerCompany,o.date,o.product,o.salesperson,o.vendor,o.remark,o.linkedOrderNo,o.sourceNo8,o.receivingAccount,o.withdrawAccount,o.currency].join(' ').toLowerCase().includes(w))).sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+ return db.financeOrders.filter(o=>visible82(o)&&!!o.deleted===(st==='已删除')&&(inMonth(o)||isCarry84(o)&&(o.receipts5||[]).some(r=>r.date>=FINANCE_START82&&r.date.startsWith(val('period'))))&&(!st||st==='已删除'||calc(o).state===st)&&q.every(w=>[o.customerCompany,o.date,o.product,o.salesperson,o.vendor,o.remark,o.linkedOrderNo,o.sourceNo8,o.receivingAccount,o.withdrawAccount,o.currency].join(' ').toLowerCase().includes(w))).sort((a,b)=>String(b.date).localeCompare(String(a.date)))
 }
 function render(){
- let m=val('period'),months=[...new Set([...db.financeOrders,...db.expenses8].filter(visible82).map(o=>o.date?.slice(0,7)).filter(Boolean))].sort().reverse();
+ let m=val('period'),months=[...new Set([...db.financeOrders,...db.expenses8].filter(visible82).map(o=>o.date?.slice(0,7)).filter(Boolean).concat(db.financeOrders.filter(isCarry84).flatMap(o=>(o.receipts5||[]).filter(r=>r.date>=FINANCE_START82).map(r=>r.date.slice(0,7))), (db.agencyCollections83||[]).flatMap(o=>o.movements.filter(m=>['recognition','bankFee'].includes(m.type)).map(m=>m.date.slice(0,7)))))].sort().reverse();
  $('period').innerHTML='<option value="">全部期间</option>'+months.map(t=>'<option>'+esc(t)+'</option>').join('');$('period').value=m;
- let a=active().filter(o=>visible82(o)&&inMonth(o)),ok=a.map(calc).filter(x=>x.ready),expense=sum(db.expenses8.filter(e=>!e.void&&visible82(e)&&inMonth(e)),e=>cents(e.amount)),profit=sum(ok,x=>x.company);
- $('metrics').innerHTML=card('订单数',a.length,'已核算 '+ok.length+' 单')+card('净到账人民币','¥'+fmt(sum(a,o=>calc(o).got)),'不含待核旧流水')+card('公司所得利润','¥'+fmt(profit),'已核算订单')+card('独立经营费用','¥'+fmt(expense),'')+card('期间经营结余','¥'+fmt(profit-expense),'')+card('待分配公司利润','¥'+fmt(sum(ok.filter(x=>x.state==='待分配'),x=>x.company)),'不含亏损与独立费用');
+ let visible=active().filter(visible82),a=visible.filter(o=>inMonth(o)&&!opening84(o)),ok=a.map(calc).filter(x=>x.ready),expense=sum(db.expenses8.filter(e=>!e.void&&visible82(e)&&inMonth(e)),e=>cents(e.amount)),profit=sum(ok,x=>x.company);
+ const service=agencyReport84(m),companyTotal=profit+service.net;
+ $('metrics').innerHTML=card('订单数',a.length,'已核算 '+ok.length+' 单')+
+   card('净到账人民币','¥'+fmt(sum(visible,o=>carryCash84(o,m))),'含期初应收本期实收，代收本金另列')+
+   card('公司所得利润','¥'+fmt(companyTotal),'订单 '+fmt(profit)+' · 代收手续费净额 '+fmt(service.net))+
+   card('代收手续费净额','¥'+fmt(service.net),service.unvalued?'有 '+service.unvalued+' 笔待人民币折算':'已确认手续费减银行费用')+
+   card('独立经营费用','¥'+fmt(expense),'')+card('期间经营结余','¥'+fmt(companyTotal-expense),'')+
+   card('待分配公司利润','¥'+fmt(sum(ok.filter(x=>x.state==='待分配'),x=>x.company)+service.pendingTotal),'含可分配代收手续费（本人及配偶）');
  $('money').textContent=[...new Set(a.map(o=>o.currency||'待核'))].map(c=>{let l=a.filter(o=>(o.currency||'待核')===c);return c+' 订单 '+fmt(sum(l,o=>cents(o.orderAmount)))+' · 未收 '+fmt(sum(l,o=>{let x=calc(o);return o.closed8||x.legacy?0:Math.max(0,x.diff)}))+' · 待结汇 '+fmt(sum(l,o=>calc(o).net-calc(o).converted))}).join('　｜　')||'暂无业务记录';
  let l=filtered();$('scope').textContent=l.length+' 条';
  $('list').innerHTML=table(['记账日','客户 / 业务单号','业务','订单原币','实收原币','净到账 ¥','采购 ¥','物流 ¥','其他 ¥','订单总利润','外部合作分成','公司所得利润',...(priv?['本人应分 / 法人代表应分']:[]),'出货对账（利润核算依据）','外部合作结算','个人分成状态','操作'],l.map(o=>{
  let x=calc(o),id=JSON.stringify(o.id),p=v=>x.ready?fmt(v):'—';
- return [esc(o.date),esc(o.customerCompany)+'<br><small>'+esc(o.linkedOrderNo||o.sourceNo8||o.product)+'</small>',o.sourceType8==='待核'?'待核':o.isPartnerOrder?'合作':'自营',esc(o.currency)+' '+fmt(cents(o.orderAmount)),fmt(cents(o.paymentReceived)),fmt(cents(o.settlementAmount)),...[o.procurementCost,o.freight,o.otherFee].map(v=>has(v)?fmt(cents(v)):'—'),p(x.gross),p(x.ext),p(x.company)+(x.adjust?' *':''),...(priv?[p(x.half)+' / '+p(x.rest)]:[]),esc(evidenceLabel82(o)),esc(settlementLabel82(o)),'<span class="pill">'+(x.state==='已分配'?'本人及法人已登记分成':x.state)+'</span>',!current82(o)?btn('历史只读','edit('+id+')'):o.deleted?btn('恢复','remove8('+id+')'):btn(o.profitSplit?'查看':'编辑','edit('+id+')')+' '+(o.sourceType8==='合作'&&x.ready&&x.ext>0?btn(o.partnerSettled82?.settled?'撤销外部结算':'登记外部结算','settlePartner82('+id+')')+' ':'')+btn('复制','copy8('+id+')')+' '+btn('删除','remove8('+id+')','danger')]
+ return [esc(o.date),esc(o.customerCompany)+'<br><small>'+esc(o.linkedOrderNo||o.sourceNo8||o.product)+(isCarry84(o)?' · 原单 '+esc(o.carry84.sourceDate)+(opening84(o)?' · 期初回款':''):'')+'</small>',o.sourceType8==='待核'?'待核':o.isPartnerOrder?'合作':'自营',esc(o.currency)+' '+fmt(cents(o.orderAmount)),fmt(cents(o.paymentReceived)),fmt(cents(o.settlementAmount)),...[o.procurementCost,o.freight,o.otherFee].map(v=>has(v)?fmt(cents(v)):'—'),p(x.gross),p(x.ext),p(x.company)+(x.adjust?' *':''),...(priv?[p(x.half)+' / '+p(x.rest)]:[]),esc(evidenceLabel82(o)),esc(settlementLabel82(o)),'<span class="pill">'+(x.state==='已分配'?'本人及法人已登记分成':x.state)+'</span>',!current82(o)?btn('历史只读','edit('+id+')'):o.deleted?btn('恢复','remove8('+id+')'):btn(o.profitSplit?'查看':'编辑','edit('+id+')')+' '+(o.sourceType8==='合作'&&x.ready&&x.ext>0?btn(o.partnerSettled82?.settled?'撤销外部结算':'登记外部结算','settlePartner82('+id+')')+' ':'')+btn('复制','copy8('+id+')')+' '+btn('删除','remove8('+id+')','danger')]
  }))
 }
 
@@ -117,10 +125,12 @@ const fields8={date:'记账日',customerCompany:'客户',sourceNo8:'业务单号
 const check8=(k,l,b)=>'<label><input type="checkbox" id="'+k+'" '+(b?'checked':'')+'>'+l+'</label>';
 function edit(id,seed){
  draft=clone(id?find(id):seed||{date:financeDate82(),currency:'USD',sourceType8:'自营',receipts5:[]});
- let d=draft;d.sourceNo8||=d.linkedOrderNo;d.share8??=50;const historical=!!id&&!current82(d),readOnly=historical||!!d.profitSplit;
+ let d=draft;d.sourceNo8||=d.linkedOrderNo;d.share8??=50;const carry=isCarry84(d);const historical=!!id&&!current82(d),readOnly=historical||!!d.profitSplit;
  if(!d.receipts5){d.checked8=false;d.receipts5=+d.paymentReceived?[{net:d.paymentReceived,cny:d.settlementAmount,date:''}]:[]}
- pop(historical?'历史财务记录 · 只读':d.profitSplit?'本人及法人已登记分成 · 只读':'订单核算 '+(d.linkedOrderNo||''),'<p class="note">出货对账：'+esc(evidenceLabel82(d))+' · '+esc(settlementLabel82(d))+'。已对账说明出货利润已核算，不等于资金已经结算。自营本人及法人各50%；合作伙伴先50%，本人及法人再各25%。</p><fieldset id="form8" '+(readOnly?'disabled':'')+'><div class="grid">'+select('sourceType8','业务类型',['待核','自营','合作'],d.sourceType8||(d.isPartnerOrder?'合作':'待核'))+Object.entries(fields8).map(([k,l])=>field(k,l,d[k]??'',k==='date'?'date':'text')).join('')+'</div><h3>逐笔实收与结汇</h3><div id="receipts"></div>'+btn('＋ 收款','addR()')+'<div class="row">'+check8('closed8','差额已核实，确认结清',d.closed8)+check8('completed','订单完结',d.completed)+check8('checked8','已核对收入、成本与归属',d.checked8)+'</div><div id="preview" class="note"></div>'+btn('保存核算','store8()','main')+'</fieldset>'+(!historical&&d.profitSplit&&!db.batches8.some(b=>!b.void&&b.lines.some(l=>l.id===d.id))?btn('撤销历史分配标记','unlockOld()'):''));
- if(d.linkedOrderNo)$('sourceNo8').readOnly=true;
+ pop(historical?'历史财务记录 · 只读':d.profitSplit?'本人及法人已登记分成 · 只读':'订单核算 '+(d.linkedOrderNo||''),'<p class="note">出货对账：'+esc(evidenceLabel82(d))+' · '+esc(settlementLabel82(d))+'。已对账说明出货利润已核算，不等于资金已经结算。自营本人及法人各50%；合作伙伴先50%，本人及法人再各25%。</p>'+(carry?'<p class="note">原单日期 '+esc(d.carry84.sourceDate)+(opening84(d)?'。请在金额栏填 2027 年初尚欠的原币余额，只录 2027 年及以后实际到账。该笔不重复核算销售利润。':'。仅用于以往未计利润的整单核算，到账日按银行流水填写。')+'</p>':'')+'<fieldset id="form8" '+(readOnly?'disabled':'')+'><div class="grid">'+select('sourceType8','业务类型',['待核','自营','合作'],d.sourceType8||(d.isPartnerOrder?'合作':'待核'))+Object.entries(fields8).map(([k,l])=>field(k,k==='orderAmount'&&opening84(d)?'期初未收余额（原币）':l,d[k]??'',k==='date'?'date':'text')).join('')+'</div><h3>逐笔实收与结汇</h3><div id="receipts"></div>'+btn('＋ 收款','addR()')+'<div class="row">'+check8('closed8','差额已核实，确认结清',d.closed8)+check8('completed','订单完结',d.completed)+check8('checked8','已核对收入、成本与归属',d.checked8)+'</div><div id="preview" class="note"></div>'+btn('保存核算','store8()','main')+'</fieldset>'+(!historical&&d.profitSplit&&!db.batches8.some(b=>!b.void&&b.lines.some(l=>l.id===d.id))?btn('撤销历史分配标记','unlockOld()'):''));
+ if(d.linkedOrderNo||carry)$('sourceNo8').readOnly=true;
+ if(opening84(d)){for(const id of ['procurementCost','freight','otherFee','checked8','completed','closed8'])$(id).closest('label').hidden=true;
+ if(!d.receipts5.length&&!readOnly)d.receipts5.push({date:financeDate82()});}
  if(!historical){$('share8').readOnly=true;if(!d.id||!has(d.profitOverride)){$('profitOverride').closest('label').hidden=true;$('overrideReason8').closest('label').hidden=true}}
  $('form8').oninput=e=>{dirty=true;if(!['checked8','completed','closed8'].includes(e.target.id))$('checked8').checked=false;if(/^n\d|orderAmount|currency/.test(e.target.id))$('closed8').checked=false;preview8()};drawR()
 }
@@ -137,7 +147,7 @@ function preview8(){
  $('preview').textContent='订单减实收 '+fmt(x.diff)+' '+o.currency+'　净到账 ¥'+fmt(x.got)+'　'+x.state+(x.ready?'　公司所得 ¥'+fmt(x.company):'')+(has(o.history8)?'　历史利润参考 '+o.history8:'');
  return x
 }
-const duplicate8=(o,a=active())=>a.some(t=>t.id!==o.id&&((o.sourceNo8&&o.sourceNo8===(t.sourceNo8||t.linkedOrderNo))||o.keys8?.some(k=>t.keys8?.includes(k))||o.import8&&o.import8===t.import8));
+const duplicate8=(o,a=active())=>a.some(t=>t.id!==o.id&&!(opening84(o)&&!current82(t))&&((o.sourceNo8&&o.sourceNo8===(t.sourceNo8||t.linkedOrderNo))||o.keys8?.some(k=>t.keys8?.includes(k))||o.import8&&o.import8===t.import8));
 function store8(){
  let x=preview8(),o=draft;
  if(busy||pending)return alert('请先完成上一笔同步');
@@ -147,12 +157,17 @@ function store8(){
  if(!o.customerCompany||!dateOK(o.date)||!/^([A-Z]{3})$/.test(o.currency)||!cash(o.orderAmount)||![o.procurementCost,o.freight,o.otherFee].every(v=>!has(v)||cash(v))||!cash(o.share8)||o.share8>100||o.receipts5.some(r=>!dateOK(r.date)||!cash(r.net)||!+r.net||has(r.cny)&&(!cash(r.cny)||!+r.cny)))return alert('请核对客户、日期、三位币种、金额与比例。金额最多两位小数。');
  if(x.adjust&&(!o.overrideReason8||!cash(Math.abs(o.profitOverride))))return alert('手调金额和原因需完整');
  if(x.adjust&&o.checked8&&(!o.isPartnerOrder&&x.company!==x.gross||x.company>Math.max(0,x.gross)||x.company<Math.min(x.gross,0)))return alert('自营请直接修正收入或成本，合作分成不能超出利润范围');
+ if(isCarry84(o)){
+  if(!financeReady84)return alert('请先部署配套的财务 8.4 Worker');
+  if(!o.receipts5.length)return alert('请先登记一笔实际收款');
+  try{const candidate=o.id?o:{...o,id:'preview'};validateCarry84(o.id?db.financeOrders.map(r=>r.id===o.id?candidate:r):[...db.financeOrders,candidate],db.financeOrders,today())}catch(error){return alert(error.message)}
+ }
  if(duplicate8(o))return alert('业务单号或来源重复，请编辑已有记录');
  if(o.closed8&&x.diff){let r=o.receipts5.at(-1);if(!r||cents(r.net)+x.diff<0||!confirm('确认原币差额 '+fmt(x.diff)+' 不再追收或退款？'))return;r.credit=yuan(cents(r.net)+x.diff)}
  if(o.closed8&&o.receipts5.length===0)return alert('请先补录收款');
  if(o.id)Object.assign(find(o.id),o);else{o.id=uid();db.financeOrders.push(o)}commit('保存核算',o.sourceNo8||o.customerCompany,o.overrideReason8)
 }
-function copy8(id){let o=find(id);edit(null,{...Object.fromEntries(['customerCompany','currency','orderAmount','product','vendor','salesperson','sourceType8','isPartnerOrder','share8','receivingAccount','withdrawAccount'].map(k=>[k,o[k]])),date:financeDate82(),receipts5:[]})}
+function copy8(id){let o=find(id);if(isCarry84(o))return alert('跨年收款请编辑已有记录');edit(null,{...Object.fromEntries(['customerCompany','currency','orderAmount','product','vendor','salesperson','sourceType8','isPartnerOrder','share8','receivingAccount','withdrawAccount'].map(k=>[k,o[k]])),date:financeDate82(),receipts5:[]})}
 function remove8(id){if(busy||pending)return alert('请先完成同步');let o=find(id);if(!current82(o))return alert('历史财务记录只读');if(o.partnerSettled82?.settled)return alert('存在合作伙伴结算记录，请先核对撤销');if(o.profitSplit||o.deleted&&duplicate8(o))return alert('存在分配锁或来源冲突');if(confirm(o.deleted?'恢复该单？':'移入已删除？')){o.deleted=!o.deleted;commit(o.deleted?'删除':'恢复',id)}}
 
 function settlePartner82(id){if(busy||pending)return alert('请先完成同步');let o=find(id);if(!o||!current82(o))return alert('历史记录只读');let undo=!!o.partnerSettled82?.settled;let reason=prompt(undo?'撤销合作伙伴结算记录的原因（不退款）':'请输入实际合作伙伴结算依据，例如付款日及凭证号（不是发起转账）');if(!reason?.trim())return;let date=undo?today():prompt('实际结算日期 YYYY-MM-DD',today());if(!dateOK(date)||date<FINANCE_START82||date>today())return alert('实际结算日期无效');try{let n=partnerSettlement82(o,reason,date,undo);if(!confirm(undo?'确认撤销合作伙伴结算记录？不会自动退款。'+(o.profitSplit?' 本人及法人原实际分成记录仍保留，请另外核对。':''):'确认合作伙伴已实际收到结算款？仅登记记录，不转账。'))return;Object.assign(o,n);commit(undo?'撤销合作伙伴结算':'登记合作伙伴结算',o.sourceNo8||o.id,reason)}catch(e){alert(e.message)}}
@@ -164,7 +179,7 @@ function addExpense(){if(busy||pending)return alert('请先完成同步');let e=
 let pool;
 function batch(m=val('period')||financeDate82().slice(0,7)){
  pool=active().filter(o=>current82(o)&&m&&inMonth(o,m)&&calc(o).state==='待分配'&&calc(o).gross>0);
- pop('按记账月登记本人和法人实际分成',field('bm','选择月份',m,'month')+'<p>仅登记已实际支付的本人及法人正利润；本操作不转账。外部合作伙伴结算单独登记，未抵扣独立费用与亏损。</p>'+btn('全选','document.querySelectorAll(".pick").forEach(e=>e.checked=true);total8()')+table(['选','客户','单号','公司所得 ¥'],pool.map((o,i)=>['<input type="checkbox" class="pick" onchange="total8()">',esc(o.customerCompany),esc(o.sourceNo8),fmt(calc(o).company)]))+'<p id="bt"></p>'+btn('登记本人及法人已结算','allocate()','main')+'<h3>历史批次</h3>'+table(['归属月','登记日','笔数','金额','分配表','状态'],db.batches8.filter(visible82).map((b)=>{let i=db.batches8.indexOf(b);return [esc(b.month),esc(b.date),b.lines.length,fmt(sum(b.lines,l=>l.company)),btn('下载','sheetB('+i+')'),b.void?'已撤销 '+esc(b.void):!current82(b)?'历史只读':btn('撤销整批','void8('+i+')')]})));
+ pop('按记账月登记本人和法人实际分成',field('bm','选择月份',m,'month')+'<p>仅登记已实际支付的本人及法人正利润；本操作不转账。外部合作伙伴结算单独登记，未抵扣独立费用与亏损。</p>'+btn('全选','document.querySelectorAll(".pick").forEach(e=>e.checked=true);total8()')+table(['选','客户','单号','公司所得 ¥'],pool.map((o,i)=>['<input type="checkbox" class="pick" onchange="total8()">',esc(o.customerCompany),esc(o.sourceNo8),fmt(calc(o).company)]))+'<p id="bt"></p>'+btn('登记本人及法人已结算','allocate()','main')+'<h3>历史批次</h3>'+table(['归属月','登记日','笔数','金额','分配表','状态'],db.batches8.filter(visible82).map((b)=>{let i=db.batches8.indexOf(b);return [esc(b.month),esc(b.date),b.lines.length,fmt(sum(b.lines,l=>l.company)),btn('下载','sheetB('+i+')'),b.void?'已撤销 '+esc(b.void):!current82(b)?'历史只读':btn('撤销整批','void8('+i+')')]}))+agencyShareLinks84(m));
  $('bm').onchange=()=>batch(val('bm'));total8()
 }
 function total8(){let a=pool.filter((o,i)=>document.querySelectorAll('.pick')[i].checked);$('bt').textContent=a.length+' 单 · 公司所得 ¥'+fmt(sum(a,o=>calc(o).company));return a}
@@ -175,7 +190,7 @@ function allocate(){
 }
 function void8(i,expense=false){if(busy||pending)return alert('请先完成同步');let b=(expense?db.expenses8:db.batches8)[i];if(!current82(b)||!expense&&b.lines.some(l=>!current82(find(l.id)||{})))return alert('历史记录只读');let why=prompt('撤销原因（仅改台账，不退回资金）');if(!why?.trim()||b.void)return;b.void=why;if(!expense)b.lines.forEach(l=>find(l.id).profitSplit=false);commit(expense?'撤销费用':'撤销批次',b.id,why)}
 function sheetB(i){let b=db.batches8[i];xlsx8([['月份','客户','单号','状态','公司所得',...(priv?['单份利润','另一份']:[])],...b.lines.map(l=>[b.month,l.name,l.no,b.void?'已撤销':'已分配',l.company/100,...(priv?[l.half/100,l.rest/100]:[])])],'分配表-'+b.month+'-'+i)}
-function stats(k='customerCompany'){let g=new Map;for(let o of active().filter(o=>visible82(o)&&inMonth(o))){let n=(k==='year'?o.date.slice(0,4):o[k])||'待核';if(!g.has(n))g.set(n,[]);g.get(n).push(o)}
+function stats(k='customerCompany'){let g=new Map;for(let o of active().filter(o=>visible82(o)&&inMonth(o)&&!opening84(o))){let n=(k==='year'?o.date.slice(0,4):o[k])||'待核';if(!g.has(n))g.set(n,[]);g.get(n).push(o)}
  pop('期间经营分析',Object.entries({year:'年度',customerCompany:'客户',product:'产品',salesperson:'业务员',sourceType8:'类型',vendor:'供应商'}).map(([key,l])=>btn(l,'stats('+JSON.stringify(key)+')',k===key?'main':'')).join('')+table(['分组','订单','已核算','净到账 ¥','公司所得 ¥'],Array.from(g,([n,a])=>{let r=a.map(calc).filter(x=>x.ready);return [esc(n),a.length,r.length,fmt(sum(a,o=>calc(o).got)),fmt(sum(r,x=>x.company))]})))}
 function audit(){pop('操作记录',table(['时间','操作','对象','说明'],db.log8.slice().reverse().map(i=>[esc(new Date(i.at).toLocaleString()),esc(i.action),esc(i.ref),esc(i.detail)])))}
 let proposals;
@@ -198,20 +213,20 @@ async function reconcileView82(){
  pop('出货对账核对 · 只读',noteSource82()+table(['客户','业务单号','关联出货单及对账','本人 / 法人实际分成'],evidence.map(({o,e})=>[esc(o.customerCompany),esc(o.sourceNo8),esc(e.state+' · '+e.docs.map(d=>d.no+(d.reconciled===true?' 已对账':d.reconciled===false?' 未对账':' 状态待核')).join(' / ')),esc(o.profitSplit?'已登记':'未登记')])))
  }catch(e){alert(e.message)}
 }
-function noteSource82(){return '<p class="note">当前出货对账记录只作为利润核算依据。不推定收款、实际合作分成或内部结算，不自动写入历史台账。历史来源默认隐藏，显示历史时仅供核对。</p>'}
-async function sources(){try{const src=await api('/source');if(Array.isArray(src.ship))liveReconcile82=src.ship;proposals=suggest8(src).filter(visible82);pop('按整单带入 · 2027年起建账',noteSource82()+table(['客户','单号','订单金额','整单采购','出货对账','提示','操作'],proposals.map((o,i)=>[o.customerCompany,o.sourceNo8,o.currency+' '+o.orderAmount,o.procurementCost,evidenceLabel82(o),o.remark].map(esc).concat(!current82(o)?'2026及以前 · 仅供核对':duplicate8(o)?'已有来源':btn('带入','edit(null,proposals['+i+'])')))))}catch(e){alert(e.message)}}
+function noteSource82(){return '<p class="note">出货对账作为利润核算依据。历史 PI 和合作采购单支持带入 2027 年收款。已计利润的旧单选期初欠款，只登记现金到账。未计利润的旧单可带入后单独核对。</p>'}
+async function sources(){try{const src=await api('/source');if(Array.isArray(src.ship))liveReconcile82=src.ship;proposals=suggest8(src).sort((a,b)=>String(b.date).localeCompare(String(a.date)));pop('从 PI / 合作采购建账或登记跨年收款',noteSource82()+table(['客户','单号','原单日期','订单金额','整单采购','出货对账','提示','操作'],proposals.map((o,i)=>[o.customerCompany,o.sourceNo8,o.date,o.currency+' '+o.orderAmount,o.procurementCost,evidenceLabel82(o),o.remark].map(esc).concat(carryAction84(o,i)))))}catch(e){alert(e.message)}}
 
 function annual8(y){
- const all=active().filter(visible82),years=[...new Set([...all,...db.expenses8.filter(e=>!e.void&&visible82(e))].map(o=>String(o.date).slice(0,4)).filter(v=>/^\d{4}$/.test(v)))].sort().reverse();
+ const all=active().filter(o=>visible82(o)&&!opening84(o)),agencyDates=(db.agencyCollections83||[]).flatMap(o=>o.movements.filter(m=>['recognition','bankFee'].includes(m.type)).map(m=>({date:m.date}))),years=[...new Set([...all,...agencyDates,...db.expenses8.filter(e=>!e.void&&visible82(e))].map(o=>String(o.date).slice(0,4)).filter(v=>/^\d{4}$/.test(v)))].sort().reverse();
  if(!years.length)years.push(financeDate82().slice(0,4));
  y=y||val('period').slice(0,4)||years[0];
  if(!years.includes(y))y=years[0];
  function group(m){
- let rows=all.filter(o=>inMonth(o,m)),a=rows.map(o=>({o,x:calc(o)})).filter(i=>i.x.ready),fees=sum(db.expenses8.filter(e=>!e.void&&visible82(e)&&inMonth(e,m)),e=>cents(e.amount)),company=sum(a,i=>i.x.company);
- return {m,n:a.length,missing:rows.length-a.length,company,fees,part:sum(a,i=>i.x.half),done:sum(a.filter(i=>i.o.profitSplit),i=>i.x.half),due:sum(a.filter(i=>i.x.state==='待分配'&&i.x.gross>0),i=>i.x.half),after:Math.trunc((company-fees)/2)}
+ let rows=all.filter(o=>inMonth(o,m)),a=rows.map(o=>({o,x:calc(o)})).filter(i=>i.x.ready),fees=sum(db.expenses8.filter(e=>!e.void&&visible82(e)&&inMonth(e,m)),e=>cents(e.amount)),service=agencyReport84(m),company=sum(a,i=>i.x.company)+service.net;
+ return {m,n:a.length,missing:rows.length-a.length,company,fees,part:sum(a,i=>i.x.half)+service.first,done:sum(a.filter(i=>i.o.profitSplit),i=>i.x.half)+service.settled,due:sum(a.filter(i=>i.x.state==='待分配'&&i.x.gross>0),i=>i.x.half)+service.pending,service:service.net,unvalued:service.unvalued,after:Math.trunc((company-fees)/2)}
  }
  let t=group(y),months=Array.from({length:12},(_,i)=>group(y+'-'+String(i+1).padStart(2,'0')));
- pop('年度分配汇总',select('annualYear','记账年度',years,y)+'<p>全年统计不受首页月份、搜索条件影响。已核算 '+t.n+' 单，尚有 '+t.missing+' 单未计入。</p><div class="grid">'+card('全年单份利润','¥'+fmt(t.part),'逐单汇总，含亏损，未扣独立费用')+card('已登记分配 · 单份','¥'+fmt(t.done),'按订单记账年归属')+card('待分配 · 单份','¥'+fmt(t.due),'仅正利润订单')+card('扣费后单份估算','¥'+fmt(t.after),'全年公司所得减独立费用后平分')+'</div><p>单份取分配表第一份。费用后估算不改动分配记录。已分配与待分配不含未分配亏损，可能与全年单份利润不同。</p>'+table(['期间','已核算','未计入','公司所得','独立费用','单份利润','已分配单份','待分配单份'],[t,...months].map(a=>[a.m,a.n,a.missing,...[a.company,a.fees,a.part,a.done,a.due].map(fmt)]))+'<p>关闭后返回总览，保留原来的分配明细显示设置。</p>');
+ pop('年度分配汇总',select('annualYear','记账年度',years,y)+'<p>全年统计不受首页月份、搜索条件影响。已核算 '+t.n+' 单，尚有 '+t.missing+' 单未计入。</p><div class="grid">'+card('全年单份利润','¥'+fmt(t.part),'含订单、代收净额，未扣独立费用')+card('已登记分配 · 单份','¥'+fmt(t.done),'按订单及手续费归属年度')+card('待分配 · 单份','¥'+fmt(t.due),'含可分配代收手续费')+card('扣费后单份估算','¥'+fmt(t.after),'全年公司所得减独立费用后平分')+'</div><p>年度汇总包含已折算的代收手续费净额，待折算 '+t.unvalued+' 笔。代收已分配按手续费确认归属期汇总，具体付款日可在代收明细查阅。</p>'+table(['期间','已核算','未计入','公司所得','代收净额','独立费用','单份利润','已分配单份','待分配单份'],[t,...months].map(a=>[a.m,a.n,a.missing,...[a.company,a.service,a.fees,a.part,a.done,a.due].map(fmt)]))+'<p>关闭后返回总览，保留原来的分配明细显示设置。</p>');
  $('annualYear').onchange=()=>annual8(val('annualYear'))
 }
 
@@ -248,7 +263,7 @@ function restore(){file8('.json',async f=>{
  if(!db.financeOrders.length&&!db.expenses8.length&&!db.batches8.length&&!(db.agencyCollections83||[]).length&&
     ['log8','expenses8','batches8'].every(k=>Array.isArray(j[k]))&&
     confirm('空账本恢复 '+j.financeOrders.length+' 单、'+j.expenses8.length+' 笔费用、'+j.batches8.length+' 批分配、'+agency.length+' 笔代收，仅使用可信备份。')){
-   if(supportsAgency){agencyValidate83(agency,[],today());j.agencyCollections83=agency}
+   if(supportsAgency){agencyValidate83(agency,[],today());validateAgencyProfit84(agency,[],today());j.agencyCollections83=agency}
    db=j;commit('恢复备份',today());return
  }
  staged=[];for(const o of j.financeOrders)if(current82(o)&&!o.deleted&&!o.profitSplit&&o.id&&dateOK(o.date)&&!find(o.id)&&!staged.some(t=>t.id===o.id)&&!duplicate8(o,[...db.financeOrders,...staged]))staged.push({...o,checked8:false});
@@ -261,7 +276,7 @@ function mergeAgencyBackup83(){
  if(busy||pending)return alert('请先完成同步');
  const current=db.agencyCollections83;
  const next=[...current,...stagedAgency83];
- try{agencyValidate83(next,current,today())}catch(error){return alert(error.message)}
+ try{agencyValidate83(next,current,today());validateAgencyProfit84(next,current,today())}catch(error){return alert(error.message)}
  db.agencyCollections83=next;
  commit('从备份补入代收',String(stagedAgency83.length));
  stagedAgency83=[];
@@ -339,8 +354,8 @@ function agencyValidate83(records, previous, today) {
     const old = existing.get(record.id);
     if (old?.voidReason && !same(old, record)) fail(label + '已撤销的记录不能改动');
     if (old?.received) {
-      const { movements: oldMovements, voidReason: oldVoid, ...oldReceipt } = old;
-      const { movements, voidReason, ...receipt } = record;
+      const { movements: oldMovements, voidReason: oldVoid, profit84: oldProfit, ...oldReceipt } = old;
+      const { movements, voidReason, profit84, ...receipt } = record;
       if (!same(oldReceipt, receipt)) fail(label + '已到账记录请撤销后重录');
       const moves = new Map(movements.map(move => [move?.id, move]));
       for (const oldMove of oldMovements) {
@@ -444,7 +459,7 @@ function agencyOpen83(month = agencyMonth83) {
       money(record.amount), money(balance.fee), money(balance.due), agencyState83(record),
       btn('查看', 'agencyDetail83(' + JSON.stringify(record.id) + ')')];
   });
-  pop('代收款台账', '<p class="note">按原币对账。此处的代收及手续费单独汇总，产品销售 KPI 和订单分成沿用原台账。</p>' +
+  pop('代收款台账', '<p class="note">按原币对账。代收本金不计销售。已折算的手续费净额计入公司总利润，夫妻各 50% 单独登记。</p>' +
     '<div class="row">' + field('agencyMonth83', '汇总月份（留空为全部期间）', month, 'month') +
     btn('＋ 新增代收', 'agencyEdit83()', 'main') + btn('导出 Excel', 'agencyExport83()') + '</div>' +
     '<h3>银行流水和手续费汇总</h3>' + summary +
@@ -457,7 +472,7 @@ function agencyCommit83(record, action) {
   const previous = db.agencyCollections83;
   const next = previous.some(item => item.id === record.id) ?
     previous.map(item => item.id === record.id ? record : item) : [...previous, record];
-  try { agencyValidate83(next, previous, today()); } catch (error) { return alert(error.message); }
+  try { agencyValidate83(next, previous, today()); validateAgencyProfit84(next,previous,today()); } catch (error) { return alert(error.message); }
   db.agencyCollections83 = next;
   commit(action, record.id, record.reference).then(() => {
     if (db && !pending) agencyOpen83();
@@ -528,7 +543,7 @@ function agencyDetail83(id) {
       if (balance.due) actions += btn('登记转付','agencyMove83(' + arg + ',"payout")','main');
       if (balance.feeDue) actions += btn('登记另收手续费','agencyMove83(' + arg + ',"feeReceipt")');
       if (balance.fee && !balance.feeIncome) actions += btn('确认手续费收入','agencyMove83(' + arg + ',"recognition")');
-      actions += btn('登记银行费用','agencyMove83(' + arg + ',"bankFee")');
+      actions += btn('登记银行费用','agencyMove83(' + arg + ',"bankFee")') + btn('人民币利润 / 夫妻分配','agencyProfitPage84(' + arg + ')');
     }
     if (!record.movements.some(move => !move.voidReason)) actions += btn('撤销登记','agencyVoid83(' + arg + ')','danger');
   }
@@ -584,13 +599,13 @@ function agencyVoid83(id, moveId) {
 function agencyExport83() {
   const book = XLSX.utils.book_new();
   const rows = [['代收编号','登记 / 到账日','付款方','委托方','收款账户','银行流水号','原币','登记金额','收费方式','约定手续费',
-    '实收手续费','确认收入','应转金额','已转金额','待转金额','状态','撤销原因','备注']];
+    '实收手续费','确认收入','应转金额','已转金额','待转金额','状态','撤销原因','备注','人民币手续费净额','待折算笔数','夫妻分配']];
   const moves = [['代收编号','流水编号','日期','类型','币种','金额','账户','银行流水号 / 确认依据','撤销原因']];
   for (const record of db.agencyCollections83) {
     const b = agencyBalance83(record);
     rows.push([record.id,record.date,record.payer,record.beneficiary,record.account,record.reference,record.currency,record.amount/100,
       record.feeMode === 'deduct' ? '从来款扣除' : '另行收取',b.fee/100,b.feeCash/100,b.feeIncome/100,b.payable/100,b.paid/100,b.due/100,
-      agencyState83(record),record.voidReason,record.note]);
+      agencyState83(record),record.voidReason,record.note,agencyProfit84(record).net/100,agencyProfit84(record).unvalued,lastAgencyShare84(record)?'已登记':'未登记']);
     for (const move of record.movements) {
       moves.push([record.id,move.id,move.date,agencyMoveNames83[move.type],move.currency || record.currency,
         (move.type === 'recognition' ? b.fee : move.amount)/100,move.account,move.reference,move.voidReason]);
@@ -602,6 +617,241 @@ function agencyExport83() {
     XLSX.utils.book_append_sheet(book,sheet,name);
   }
   XLSX.writeFile(book,'SUNLIT_代收台账_'+today()+'.xlsx');
+}
+
+function agencyProfit84(record, period = '') {
+  const active = record.received && !record.voidReason ? record.movements.filter(move => !move.voidReason) : [];
+  let net = 0, unvalued = 0;
+  for (const move of active) {
+    if (!['recognition','bankFee'].includes(move.type) || (period && !move.date.startsWith(period))) continue;
+    const source = move.type === 'recognition' ? agencyFee83(record) : move.amount;
+    const amount = (move.currency || record.currency) === 'CNY' ? source : record.profit84?.cny?.[move.id];
+    if (!Number.isSafeInteger(amount)) unvalued++;
+    else net += (move.type === 'recognition' ? 1 : -1) * amount;
+  }
+  return {net,unvalued};
+}
+
+function splitAgency84(amount) {
+  const first = Math.trunc(amount / 2);
+  return {first, second:amount-first};
+}
+
+function lastAgencyShare84(record) {
+  const event = record.profit84?.shares?.at(-1);
+  return event?.action === 'settle' ? event : null;
+}
+
+function validateAgencyProfit84(records, previous, today) {
+  const oldById = new Map(previous.map(record => [record.id,record]));
+  for (const record of records) {
+    const old = oldById.get(record.id);
+    const p = record.profit84;
+    const oldP = old?.profit84;
+    if (oldP && !p) throw Error('代收利润及分配历史不能删除');
+    if (!p) continue;
+    if (!p.cny || typeof p.cny !== 'object' || Array.isArray(p.cny) || !Array.isArray(p.shares)) throw Error('代收利润数据格式错误');
+    const moves = new Map(record.movements.map(move => [move.id,move]));
+    for (const [id, amount] of Object.entries(p.cny)) {
+      const move = moves.get(id);
+      if (!move || !['recognition','bankFee'].includes(move.type) ||
+          (move.currency || record.currency) === 'CNY' || !agencyMinor83(amount) ||
+          (amount === 0 && (move.type === 'recognition' ? agencyFee83(record) : move.amount) > 0)) throw Error('手续费或银行费人民币折算无效');
+    }
+    const oldShares = oldP?.shares || [];
+    if (JSON.stringify(oldShares) !== JSON.stringify(p.shares.slice(0,oldShares.length))) throw Error('代收分配记录不能覆盖');
+    const {net,unvalued} = agencyProfit84(record);
+    let previousAction = 'void';
+    for (const [i, event] of p.shares.entries()) {
+      if (!event || !['settle','void'].includes(event.action) || event.action === previousAction ||
+          !agencyDate83(event.date) || event.date < record.date || event.date > today ||
+          (i > 0 && event.date < p.shares[i-1].date) || typeof event.note !== 'string' || !event.note.trim() || event.note.length > 240)
+        throw Error('代收分配日期或结算依据无效');
+      if (event.action === 'settle' && (!agencyMinor83(event.amount) || !event.amount)) throw Error('只能分配已确认的正手续费净额');
+      previousAction = event.action;
+    }
+    const settled = lastAgencyShare84(record);
+    if (settled && (record.voidReason || unvalued || net !== settled.amount || agencyBalance83(record).feeDue ||
+        record.movements.some(move => !move.voidReason && ['recognition','bankFee','feeReceipt'].includes(move.type) && move.date > settled.date)))
+      throw Error('已分配净额与手续费台账不一致，请先撤销分配记录');
+    if (settled && lastAgencyShare84(old || {}) &&
+        (JSON.stringify(oldP.cny)!==JSON.stringify(p.cny) ||
+        JSON.stringify(old.movements.filter(m=>['recognition','bankFee','feeReceipt'].includes(m.type)))!==
+        JSON.stringify(record.movements.filter(m=>['recognition','bankFee','feeReceipt'].includes(m.type)))))
+      throw Error('已分配的代收利润请先撤销分配记录再修正');
+  }
+}
+
+function isCarry84(order) {
+  return order.carry84?.mode === 'opening' || order.carry84?.mode === 'unbooked';
+}
+
+function opening84(order) {
+  return order.carry84?.mode === 'opening';
+}
+
+function validateCarry84(orders, previous, today) {
+  for (const old of previous.filter(isCarry84)) {
+    const record = orders.find(order=>order.id===old.id);
+    if (JSON.stringify(record?.carry84)!==JSON.stringify(old.carry84) || (record.sourceNo8||record.linkedOrderNo)!==(old.sourceNo8||old.linkedOrderNo))
+      throw Error('跨年收款来源和核算方式不能变更');
+  }
+  const numbers = new Set();
+  for (const record of orders.filter(isCarry84)) {
+    const source=record.sourceNo8||record.linkedOrderNo;
+    if (!source || !agencyDate83(record.carry84.sourceDate) || record.carry84.sourceDate>='2027-01-01' ||
+        !agencyDate83(record.date) || record.date<'2027-01-01' || record.date>today || !Array.isArray(record.receipts5))
+      throw Error('跨年收款来源或日期有误');
+    if (!record.deleted) {
+      if (numbers.has(source) || orders.some(other=>other.id!==record.id&&!other.deleted&&!isCarry84(other)&&
+          (other.sourceNo8||other.linkedOrderNo)===source&&(other.date>='2027-01-01'||!opening84(record))))
+        throw Error('跨年来源已有记录，请继续登记原账');
+      numbers.add(source);
+    }
+    if (record.receipts5.some(receipt=>!agencyDate83(receipt.date)||receipt.date<record.carry84.sourceDate||
+        receipt.date>today||(opening84(record)&&receipt.date<'2027-01-01'))) throw Error('跨年收款请填写实际到账日期');
+    if (opening84(record)) {
+      const minor = value => Math.round(Number(value)*100);
+      if (!Number.isFinite(+record.orderAmount) || +record.orderAmount<=0 ||
+          +record.procurementCost!==0 || +record.freight!==0 || +record.otherFee!==0 ||
+          record.profitSplit || record.partnerSettled82?.settled || record.checked8 || record.closed8 ||
+          record.receipts5.reduce((total,receipt)=>total+minor(receipt.net),0)>minor(record.orderAmount))
+        throw Error('期初收款请填写期初应收余额，避免超过欠款或重复核算利润');
+    }
+  }
+}
+
+function agencyReport84(period = '') {
+  const report = {net:0,unvalued:0,first:0,settled:0,pending:0,pendingTotal:0,count:0};
+  for (const record of db.agencyCollections83 || []) {
+    const result = agencyProfit84(record,period);
+    const all = agencyProfit84(record);
+    const recognition = record.movements.find(move=>move.type==='recognition'&&!move.voidReason);
+    const belongs = recognition && (!period || recognition.date.startsWith(period));
+    const settlement = lastAgencyShare84(record);
+    report.net += result.net;
+    report.unvalued += result.unvalued;
+    report.first += splitAgency84(result.net).first;
+    if (belongs && record.received && !record.voidReason) {
+      report.count++;
+      if (!all.unvalued && all.net > 0) {
+        if (settlement) report.settled += splitAgency84(settlement.amount).first;
+        else if (!agencyBalance83(record).feeDue) {
+          report.pending += splitAgency84(all.net).first;
+          report.pendingTotal += all.net;
+        }
+      }
+    }
+  }
+  return report;
+}
+
+function agencyProfitPage84(id) {
+  if (!financeReady84) return alert('请先部署配套的财务 8.4 Worker');
+  const record = agencyRecord83(id);
+  if (!record?.received || record.voidReason) return;
+  const result = agencyProfit84(record), split = splitAgency84(result.net), settled = lastAgencyShare84(record);
+  const eligible = record.movements.filter(move=>!move.voidReason&&['recognition','bankFee'].includes(move.type));
+  const foreign = eligible.filter(move=>(move.currency||record.currency)!=='CNY');
+  const arg = JSON.stringify(id);
+  const rows = eligible.map(move=>[
+    esc(move.date), agencyMoveNames83[move.type], agencyMoney83(move.currency||record.currency,move.type==='recognition'?agencyFee83(record):move.amount),
+    foreign.includes(move) ? field('profitCny84_'+move.id,'人民币金额',Object.hasOwn(record.profit84?.cny||{},move.id)?yuan(record.profit84.cny[move.id]):'') : '直接按人民币计算',
+  ]);
+  const actions = settled ? btn('撤销分配登记','agencyShare84('+arg+',true)','danger') :
+    (foreign.length ? btn('保存人民币折算','agencyValue84('+arg+')','main') : '') +
+    (!result.unvalued && result.net>0 && !agencyBalance83(record).feeDue ? btn('登记夫妻已分配','agencyShare84('+arg+',false)','main') : '');
+  pop('代收手续费利润与夫妻分配', '<p class="note">手续费收入减我方承担的银行费用后计入公司总利润。外币金额按各笔实际人民币折算登记。夫妻各 50%，分配登记用于记录已经发生的结算。</p>'+
+    '<div class="grid">'+card('人民币净额','¥'+fmt(result.net),result.unvalued?'仍有 '+result.unvalued+' 笔待折算':'')+
+    card('本人 / 配偶','¥'+fmt(split.first)+' / ¥'+fmt(split.second),settled?'已登记2027年起分配':'未登记分配')+'</div>'+
+    '<fieldset id="profitForm84" '+(settled?'disabled':'')+'>'+table(['日期','项目','原币','人民币'],rows)+'</fieldset>'+
+    '<div class="row">'+actions+btn('返回代收详情','agencyDetail83('+arg+')')+'</div>'+
+    table(['日期','类型','金额','依据'],(record.profit84?.shares||[]).map(event=>[esc(event.date),event.action==='settle'?'已登记分配':'已撤销',event.amount?'¥'+fmt(event.amount):'—',esc(event.note)])));
+  $('profitForm84').oninput = () => { dirty=true; };
+}
+
+function agencyValue84(id) {
+  const record = clone(agencyRecord83(id));
+  if (lastAgencyShare84(record)) return alert('请先撤销分配登记');
+  const values = {...record.profit84?.cny};
+  for (const move of record.movements.filter(move=>!move.voidReason&&['recognition','bankFee'].includes(move.type)&&(move.currency||record.currency)!=='CNY')) {
+    const text = val('profitCny84_'+move.id);
+    if (!text) delete values[move.id];
+    else if (!cash(text) || !+text) return alert('请输入大于零的人民币折算金额，最多两位小数');
+    else values[move.id]=cents(text);
+  }
+  record.profit84={cny:values,shares:record.profit84?.shares||[]};
+  agencyCommit83(record,'保存代收人民币折算');
+}
+
+function agencyShare84(id, voided) {
+  if (dirty) return alert('请先保存折算金额');
+  const record = clone(agencyRecord83(id)), result = agencyProfit84(record);
+  if (voided !== !!lastAgencyShare84(record)) return alert('分配状态已变化');
+  if (!voided && (result.unvalued || result.net<=0 || agencyBalance83(record).feeDue)) return alert('请先确认实收手续费和人民币净额');
+  const date = voided ? today() : prompt('实际分配日期 YYYY-MM-DD',today());
+  if (!date) return;
+  const note = prompt(voided?'请输入撤销分配的原因':'请填写已经完成分配的凭证或说明');
+  if (!note?.trim()) return;
+  record.profit84={cny:record.profit84?.cny||{},shares:[...(record.profit84?.shares||[]),
+    {action:voided?'void':'settle',date,note:note.trim(),...(voided?{}:{amount:result.net})}]};
+  agencyCommit83(record,voided?'撤销代收夫妻分配登记':'登记代收夫妻实际分配');
+}
+
+function prepareCarry84(order, mode) {
+  const sourceDate = order.date;
+  const seed = {...order,date:financeDate82(),carry84:{mode,sourceDate}};
+  if (mode==='opening') Object.assign(seed,{orderAmount:'',procurementCost:'0',freight:'0',otherFee:'0',completed:false,checked8:false});
+  return seed;
+}
+
+function carryAction84(order, index) {
+  const related = active().filter(row=>(row.sourceNo8||row.linkedOrderNo)===order.sourceNo8);
+  const current = related.find(current82);
+  if (current) return btn('打开已建账','edit('+JSON.stringify(current.id)+')');
+  if (current82(order)) return duplicate8(order) ? '已有来源' : btn('带入','edit(null,proposals['+index+'])');
+  if (!dateOK(order.date)) return '来源日期待核';
+  if (!financeReady84) return '跨年收款需更新财务 8.4 Worker';
+  const carry = btn('登记期初欠款收款','edit(null,prepareCarry84(proposals['+index+'],"opening"))');
+  return carry + (related.length || duplicate8(order) ? '' :
+    ' '+btn('未核算旧单带入','edit(null,prepareCarry84(proposals['+index+'],"unbooked"))'));
+}
+
+function agencyShareLinks84(period) {
+  if (!agencyEffective83()) return '';
+  const entries = db.agencyCollections83.filter(record=>record.received&&!record.voidReason&&
+    record.movements.some(move=>move.type==='recognition'&&!move.voidReason&&move.date.startsWith(period)));
+  return '<h3>代收手续费夫妻分配</h3>'+table(['付款方','记录','手续费净额 ¥','状态','操作'],entries.map(record=>{
+    const result=agencyProfit84(record),settled=lastAgencyShare84(record);
+    return [esc(record.payer),esc(record.reference),fmt(result.net),settled?'已登记分配':result.unvalued?'待折算':
+      agencyBalance83(record).feeDue?'手续费待收':result.net>0?'待登记':'无正利润',
+      btn('查看 / 登记','agencyProfitPage84('+JSON.stringify(record.id)+')')];
+  }));
+}
+
+function carryCash84(order, period) {
+  if (!isCarry84(order)) return inMonth(order,period) ? calc(order).got : 0;
+  return sum((order.receipts5||[]).filter(receipt=>receipt.date>=FINANCE_START82 && (!period||receipt.date.startsWith(period))),
+    receipt=>cents(order.currency==='CNY'?receipt.net:receipt.cny));
+}
+
+function manualCarry84() {
+  if (!financeReady84) return alert('请先部署配套的财务 8.4 Worker');
+  pop('手动登记期初应收', '<p class="note">适用于已计利润、但系统内找不到原 PI 或合作采购单的跨年收款。</p>'+
+    '<form id="manualCarryForm84"><div class="grid">'+field('oldNo84','历史业务单号')+
+    field('oldDate84','原单日期','','date')+field('oldCustomer84','付款方 / 客户')+
+    field('oldCurrency84','币种','USD')+'</div><button class="main" type="submit">进入收款登记</button></form>');
+  $('manualCarryForm84').oninput=()=>{dirty=true};
+  $('manualCarryForm84').onsubmit=event=>{
+    event.preventDefault();
+    const order={date:val('oldDate84'),sourceNo8:val('oldNo84'),customerCompany:val('oldCustomer84'),
+      currency:val('oldCurrency84').toUpperCase(),sourceType8:'自营',receipts5:[]};
+    if (!order.sourceNo8 || !order.customerCompany || !dateOK(order.date) || order.date>=FINANCE_START82 ||
+        !/^[A-Z]{3}$/.test(order.currency)) return alert('请核对历史单号、2026年或更早的原单日期、付款方和币种');
+    const existing = active().find(row=>current82(row)&&(row.sourceNo8||row.linkedOrderNo)===order.sourceNo8);
+    if (existing) return alert('此历史来源已有 2027 年台账，请进入原记录追加收款');
+    edit(null,prepareCarry84(order,'opening'));
+  };
 }
 </script><script>(()=>{if(parent===window)return;function check(){try{parent.postMessage({type:'sunlit9',i:5,pending:!!localStorage.getItem('sunlit-fin8-pending')},'https://ivydeng1987.github.io')}catch{}}check();setInterval(check,4000)})()</script><style>
 @media screen{
