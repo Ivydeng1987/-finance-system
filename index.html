@@ -1,12 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SUNLIT · 财务工作台 8.2</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SUNLIT · 财务工作台 8.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#193046;font:14px/1.6 system-ui,"Microsoft YaHei";font-variant-numeric:tabular-nums}header{background:#153248;color:#fff;padding:17px 4%;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header b{font-size:19px;letter-spacing:1px}header span{margin-right:auto;color:#bfede2}main{margin:24px auto;width:94%;max-width:1650px}h1,h2,h3,p{margin:8px 0 14px}h2{font-size:21px}button,input,select,textarea{font:inherit;padding:8px 11px;border:1px solid #cedae0;border-radius:7px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:550;color:#194963;white-space:nowrap}button:hover{border-color:#118576;color:#117568}button:disabled{opacity:.45;cursor:default}.main{background:#076c61;color:white;border-color:#076c61}.main:hover{background:#08574f;color:white}.danger,.neg{color:#ac4331}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.fill{flex:1;min-width:190px}.card,dialog{background:white;border:1px solid #dde6ea;border-radius:13px;padding:19px;box-shadow:0 3px 13px #1d455007}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:12px 0}.grid input,.grid select,textarea{display:block;width:100%}label,small,.sub{color:#526b7d;font-size:13px}label input,label select{color:#193046;margin-top:4px}.grid .card b{display:block;font-size:21px;letter-spacing:-.5px;margin:6px 0;overflow-wrap:anywhere}.accent{border-top:3px solid #088172}.scroll{overflow:auto;max-height:62vh}table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #e4ebef}th{position:sticky;top:0;background:#edf3f6;color:#40596b;font-size:13px}tbody tr:hover{background:#f6fbfb}td button{padding:4px 9px}dialog{margin:auto;width:min(1110px,96vw);max-height:94vh;color:inherit;padding:24px}dialog::backdrop{background:#0e253a99}.close{float:right}.note,.pill{background:#e4f4f0;color:#086258;padding:9px;border-radius:8px}.pill{padding:4px 8px;font-size:12px}.warn{color:#8a4c09;background:#fff0d8;padding:9px;border-radius:7px}.compact input{width:130px}.compact input[type=date]{width:155px}#login{margin:15vh auto;width:min(420px,94vw);padding:30px}#login input,#login button{width:100%;margin-top:15px}#demo{background:#ffebc5;color:#754207;text-align:center}#demo:empty{display:none}summary{cursor:pointer;font-weight:600}details{margin:10px 0}pre{white-space:pre-wrap}#report{overflow-wrap:anywhere}body:not(.private) .priv{display:none!important}
 fieldset{border:0;padding:0;min-width:0}input[type=checkbox]{width:17px;height:17px}label{overflow-wrap:anywhere}input{max-width:100%}</style>
 <div id="demo"></div><form id="login" class="card"><h2>SUNLIT　财务工作台</h2>账本独立验证 · 15 分钟无操作自动锁定<input id="pwd" type="password" autocomplete="current-password" required placeholder="财务访问密码"><button class="main">登录</button></form>
-<div hidden id="app"><header><b>SUNLIT　/　财务 8.2</b><span id="sync"></span><button id="retry" hidden onclick="save()">重试</button><button onclick="backup()">完整备份</button><button onclick="restore()">恢复预览</button><button onclick="lock()">锁定</button></header>
+<div hidden id="app"><header><b>SUNLIT　/　财务 8.3</b><span id="sync"></span><button id="retry" hidden onclick="save()">重试</button><button onclick="backup()">完整备份</button><button onclick="restore()">恢复预览</button><button onclick="lock()">锁定</button></header>
 <main><div class="row"><h2 class="fill">经营总览 · 2027年起</h2><label><input type="checkbox" id="history82" onchange="reset()"> 显示历史记录（只读）</label><select id="period" onchange="render()"><option value="">全部期间</option></select><button onclick="privacy()">显示 / 隐藏分配明细</button><button class="main" onclick="annual8()">年度分配汇总</button></div>
 <div class="grid" id="metrics"></div><div id="money" class="note"></div>
-<div class="row"><button class="main" onclick="sources()">从 PI / 合作采购建账</button><button onclick="edit()">＋ 手动记账</button><button onclick="reconcileView82()">核对出货对账</button><button onclick="aiReceipt()">AI 收款</button><button onclick="expenses()">经营费用</button><button onclick="batch()">批量分配</button><button onclick="stats()">经营分析</button><button onclick="importX()">Excel 导入</button><button onclick="exportX()">导出 Excel</button><button onclick="audit()">变更记录</button></div>
+<div class="row"><button class="main" onclick="sources()">从 PI / 合作采购建账</button><button onclick="edit()">＋ 手动记账</button><button onclick="reconcileView82()">核对出货对账</button><button onclick="aiReceipt()">AI 收款</button><button id="agencyOpen83" onclick="agencyOpen83()">代收款台账</button><button onclick="expenses()">经营费用</button><button onclick="batch()">批量分配</button><button onclick="stats()">经营分析</button><button onclick="importX()">Excel 导入</button><button onclick="exportX()">导出 Excel</button><button onclick="audit()">变更记录</button></div>
 <div class="card"><div class="row"><input id="q" class="fill" placeholder="客户、PI、产品、供应商、备注等关键词" oninput="render()"><button onclick="searchAI()">AI 搜索</button><select id="status" onchange="render()"><option value="">全部状态</option><option>待收款</option><option>待结汇</option><option>待核</option><option>待分配</option><option>已分配</option><option>零利润</option><option>亏损</option><option>已删除</option></select><button onclick="reset()">清空筛选</button></div><p id="scope" class="sub"></p><div id="list"></div></div>
 </main></div>
 <dialog id="modal"><button class="close" onclick="closeM()">关闭</button><div id="box"></div></dialog><input type="file" hidden id="file">
@@ -25,7 +25,7 @@ function closeM(){if(dirty&&!confirm('放弃未保存的编辑？'))return;dirty
 $('modal').oncancel=e=>{e.preventDefault();closeM()};
 function touch(){clearTimeout(timer);if(pw)timer=setTimeout(lock,900000)}
 for(let event of ['pointerdown','keydown','scroll'])document.addEventListener(event,touch);
-function lock(){session++;clearTimeout(timer);pw='';priv=false;document.body.classList.remove('private');$('modal').close();$('box').replaceChildren();$('app').hidden=true;$('login').hidden=false;$('pwd').value='';$('q').value='';dirty=false;draft=null;db=null;liveReconcile82=null;$('history82').checked=false;for(let id of ["metrics","money","list","scope","period"])$(id).replaceChildren();pool=choices=aiRow=wb8=staged=proposals=null}
+function lock(){session++;clearTimeout(timer);pw='';priv=false;document.body.classList.remove('private');$('modal').close();$('box').replaceChildren();$('app').hidden=true;$('login').hidden=false;$('pwd').value='';$('q').value='';dirty=false;draft=null;db=null;liveReconcile82=null;agencyMonth83='';$('history82').checked=false;for(let id of ["metrics","money","list","scope","period"])$(id).replaceChildren();pool=choices=aiRow=wb8=staged=proposals=null;stagedAgency83=[];agencyMonth83=''}
 async function api(path,body,method=body?'POST':'GET'){
  let s=session,r=await fetch(base+path,{method,headers:{'Content-Type':'application/json','X-Finance-Password':encodeURIComponent(pw)},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(25000)});
  let j=await r.json();if(s!==session)throw Error('已锁定');if(!r.ok)throw Error(j.error||'读取失败');return j
@@ -40,6 +40,7 @@ $('login').onsubmit=async e=>{
  if(cache){if(JSON.stringify(cache.data)===JSON.stringify(db))localStorage.removeItem(key);
  else if(cache.revision===rev&&confirm('恢复上次未同步副本？核对后点重试。')){db=cache.data;pending=true}
  else{download(cache.data,'pending-finance.json');if(!confirm('已请求导出待同步副本。请确认已保存，继续使用云端版本？'))return lock();localStorage.removeItem(key)}}
+ if(Array.isArray(j.data.agencyCollections83)&&!Array.isArray(db.agencyCollections83))db.agencyCollections83=[];
  $('login').hidden=true;$('app').hidden=false;touch();sync(pending?'未同步，请核对':demo?'模拟账本 · 不连云端':'已读取账本',pending);reset();if(!demo)refreshReconcile82()
  }catch(e){lock();alert(e.message)}finally{$('login').querySelector('button').disabled=false}
 };
@@ -238,10 +239,33 @@ function previewX(idx){
  pop('Excel 预览 · 只导入所选工作表',select('sheet8','工作表',wb8.SheetNames,wb8.SheetNames[idx])+'<p>'+(h<0?'未找到客户与订单金额表头。':'可导入 '+staged.length+' 条，重复或无效 '+skipped+' 条。2026年及以前及未来记账日的行跳过；已分配记录保持锁定。')+'</p>'+table(['日期','客户','金额','类型','历史利润','分配'],staged.map(o=>[o.date,o.customerCompany,o.currency+' '+o.orderAmount,o.sourceType8,o.history8,o.profitSplit?'已分配':'待核'].map(esc)))+btn('确认导入','merge8()'));$('sheet8').onchange=()=>previewX($('sheet8').selectedIndex)
 }
 function merge8(){if(busy||pending)return alert('请先完成同步');const allowed=staged.filter(o=>current82(o)&&o.date<=today());if(allowed.length){db.financeOrders.push(...allowed);commit('导入记录',allowed.length)}else alert('没有2027年起的有效财务记录')}
-function restore(){file8('.json',async f=>{let j=JSON.parse(await f.text());if(!Array.isArray(j.financeOrders))throw Error('备份格式错误');
- if(!db.financeOrders.length&&!db.expenses8.length&&!db.batches8.length&&['log8','expenses8','batches8'].every(k=>Array.isArray(j[k]))&&confirm('空账本恢复 '+j.financeOrders.length+' 单、'+j.expenses8.length+' 笔费用、'+j.batches8.length+' 批分配，仅使用可信备份。')){db=j;commit('恢复备份',today());return}
- staged=[];for(let o of j.financeOrders)if(current82(o)&&!o.deleted&&!o.profitSplit&&o.id&&dateOK(o.date)&&!find(o.id)&&!staged.some(t=>t.id===o.id)&&!duplicate8(o,[...db.financeOrders,...staged]))staged.push({...o,checked8:false});
- pop('仅补入新订单，不覆盖现有数据','跳过已分配、重复、删除记录，不合并费用或批次。待核 '+staged.length+' 笔。'+btn('补入','merge8()'))})}
+function restore(){file8('.json',async f=>{
+ if(busy||pending)throw Error('请先完成同步');
+ const j=JSON.parse(await f.text());
+ if(!Array.isArray(j.financeOrders)||('agencyCollections83' in j&&!Array.isArray(j.agencyCollections83)))throw Error('备份格式错误');
+ const agency=j.agencyCollections83||[],supportsAgency=agencyEffective83();
+ if(agency.length&&!supportsAgency)throw Error('备份含代收记录，请启用配套财务后台后恢复');
+ if(!db.financeOrders.length&&!db.expenses8.length&&!db.batches8.length&&!(db.agencyCollections83||[]).length&&
+    ['log8','expenses8','batches8'].every(k=>Array.isArray(j[k]))&&
+    confirm('空账本恢复 '+j.financeOrders.length+' 单、'+j.expenses8.length+' 笔费用、'+j.batches8.length+' 批分配、'+agency.length+' 笔代收，仅使用可信备份。')){
+   if(supportsAgency){agencyValidate83(agency,[],today());j.agencyCollections83=agency}
+   db=j;commit('恢复备份',today());return
+ }
+ staged=[];for(const o of j.financeOrders)if(current82(o)&&!o.deleted&&!o.profitSplit&&o.id&&dateOK(o.date)&&!find(o.id)&&!staged.some(t=>t.id===o.id)&&!duplicate8(o,[...db.financeOrders,...staged]))staged.push({...o,checked8:false});
+ stagedAgency83=supportsAgency?agency.filter(item=>!db.agencyCollections83.some(current=>current.id===item?.id)):[];
+ pop('备份恢复预览','<p>待核订单 '+staged.length+' 笔，新增代收 '+stagedAgency83.length+' 笔。保留现有记录。</p>'+
+     (staged.length?btn('补入新订单','merge8()'):'')+(stagedAgency83.length?btn('补入新增代收','mergeAgencyBackup83()'):''));
+})}
+let stagedAgency83=[];
+function mergeAgencyBackup83(){
+ if(busy||pending)return alert('请先完成同步');
+ const current=db.agencyCollections83;
+ const next=[...current,...stagedAgency83];
+ try{agencyValidate83(next,current,today())}catch(error){return alert(error.message)}
+ db.agencyCollections83=next;
+ commit('从备份补入代收',String(stagedAgency83.length));
+ stagedAgency83=[];
+}
 async function ai8(t,search=false){if(t.startsWith('{'))return JSON.parse(t);if(demo||!confirm('仅将本次输入内容交给 AI 解析，请先去除敏感信息。'))throw Error('可直接粘贴 JSON 使用本地解析');let j=await api('/ai',{userMessage:t,search});return JSON.parse(j.text.match(/\{[\s\S]*\}/)[0])}
 async function searchAI(){try{let r=await ai8(val('q'),true);$('q').value=r.keywords.join(' ');$('period').value=r.month||'';$('status').value=r.status||'';render()}catch(e){alert(e.message)}}
 let aiRow,choices;
@@ -249,6 +273,336 @@ function aiReceipt(){pop('收款草稿','<p>只粘贴已核实的一笔到账信
 async function parse8(){try{let r=await ai8(val('raw8'));aiRow=r;choices=active().filter(o=>current82(o)&&!o.profitSplit&&o.receipts5&&(!r.currency||r.currency===o.currency)&&(r.pi?String(o.sourceNo8||o.linkedOrderNo)===r.pi:r.customer&&o.customerCompany.includes(r.customer)));
  $('matches').innerHTML='<p>实际到账 '+esc(r.net)+' '+esc(r.currency)+'，人民币 '+esc(r.cny)+'。核对后选择，已有流水请避免重复。</p>'+table(['客户','业务单号','操作'],choices.map((o,i)=>[esc(o.customerCompany),esc(o.sourceNo8),btn('追加草稿','fill8('+i+')')]))}catch(e){alert(e.message)}}
 function fill8(i){let o=choices[i],r=aiRow;if(o.receipts5.some(t=>t.date===r.date&&+t.net===+r.net)&&!confirm('疑似重复，继续？'))return;edit(o.id);addR();let n=draft.receipts5.length-1;$('d'+n).value=r.date||'';$('n'+n).value=r.net??'';$('y'+n).value=r.cny??'';preview8()}
+
+function agencyDate83(date) {
+  return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
+}
+
+function agencyMinor83(amount) {
+  return Number.isSafeInteger(amount) && amount >= 0 && amount <= 10_000_000_000_000;
+}
+
+function agencyFee83(record) {
+  if (record.feeType === 'fixed') return record.feeValue;
+  return Number((BigInt(record.amount) * BigInt(record.feeValue) + 5000n) / 10000n);
+}
+
+function agencyBalance83(record, through = '9999-12-31') {
+  const fee = agencyFee83(record);
+  const received = record.received && !record.voidReason && record.date <= through;
+  const active = received ? record.movements.filter(move => !move.voidReason && move.date <= through) : [];
+  const total = type => active.filter(move => move.type === type && (move.currency || record.currency) === record.currency)
+    .reduce((value, move) => value + move.amount, 0);
+  const payable = record.amount - (record.feeMode === 'deduct' ? fee : 0);
+  const feeCash = received && record.feeMode === 'deduct' ? fee : total('feeReceipt');
+  const paid = total('payout');
+  return {
+    fee, payable, paid, due: received ? payable - paid : 0, feeCash,
+    feeDue: received ? fee - feeCash : 0, bankFees: total('bankFee'),
+    feeIncome: active.some(move => move.type === 'recognition') ? fee : 0,
+  };
+}
+
+function agencyReference83(account, currency, reference) {
+  return JSON.stringify([account, currency, reference].map(value => value.trim().toUpperCase()));
+}
+
+function agencyValidate83(records, previous, today) {
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const validText = (value, length, required = true) => typeof value === 'string' &&
+    value.length <= length && (!required || !!value.trim());
+  const validDate = value => agencyDate83(value) && value >= '2027-01-01' && value <= today;
+  const fail = message => { throw new Error(message); };
+  const seenIds = new Set();
+  const bankReferences = new Set();
+  const existing = new Map(previous.map(record => [record.id, record]));
+  const assertCashReference = (account, currency, reference, label, bankFee = false) => {
+    const key = (bankFee ? 'bankFee:' : 'cash:') + agencyReference83(account, currency, reference);
+    if (bankReferences.has(key)) fail(label + '银行流水号重复，请先核对');
+    bankReferences.add(key);
+  };
+
+  for (const record of records) {
+    if (!record || !validText(record.id, 64) || seenIds.has(record.id)) fail('代收记录编号无效或重复');
+    seenIds.add(record.id);
+    const label = '代收 ' + (record.reference || record.id) + '：';
+    if (!validDate(record.date) || !validText(record.payer, 200) || !validText(record.beneficiary, 200) ||
+        !validText(record.account, 200) || typeof record.currency !== 'string' ||
+        !/^[A-Z]{3}$/.test(record.currency) || !agencyMinor83(record.amount) || !record.amount ||
+        !validText(record.reference, 160, record.received) || !validText(record.note, 500, false) ||
+        typeof record.received !== 'boolean' || !validText(record.voidReason, 240, false) ||
+        !['deduct', 'separate'].includes(record.feeMode) || !['rate', 'fixed'].includes(record.feeType) ||
+        !agencyMinor83(record.feeValue) || (record.feeType === 'rate' && record.feeValue > 10000) ||
+        !Array.isArray(record.movements)) fail(label + '日期、付款方、委托方、金额或收费设置无效');
+    if (agencyFee83(record) > record.amount && record.feeMode === 'deduct') fail(label + '扣除的手续费超过本金');
+    const old = existing.get(record.id);
+    if (old?.voidReason && !same(old, record)) fail(label + '已撤销的记录不能改动');
+    if (old?.received) {
+      const { movements: oldMovements, voidReason: oldVoid, ...oldReceipt } = old;
+      const { movements, voidReason, ...receipt } = record;
+      if (!same(oldReceipt, receipt)) fail(label + '已到账记录请撤销后重录');
+      const moves = new Map(movements.map(move => [move?.id, move]));
+      for (const oldMove of oldMovements) {
+        const nextMove = moves.get(oldMove.id);
+        if (!nextMove) fail(label + '不能删除已有资金记录');
+        const { voidReason: oldReason, ...oldDetails } = oldMove;
+        const { voidReason: nextReason, ...details } = nextMove;
+        if (!same(oldDetails, details) || (oldReason && oldReason !== nextReason)) fail(label + '已有资金记录只能按原因撤销');
+      }
+    }
+    if (!record.received && record.movements.length) fail(label + '请先确认代收到账');
+    if (record.voidReason && record.movements.some(move => !move?.voidReason)) fail(label + '请先处理有效的资金或确认记录');
+    if (record.received && !record.voidReason) assertCashReference(record.account, record.currency, record.reference, label);
+
+    const moveIds = new Set();
+    for (const move of record.movements) {
+      const type = move?.type;
+      if (!move || !validText(move.id, 64) || moveIds.has(move.id) ||
+          !['payout', 'feeReceipt', 'bankFee', 'recognition'].includes(type) ||
+          !validDate(move.date) || move.date < record.date || !agencyMinor83(move.amount) ||
+          (type === 'recognition' ? move.amount !== 0 : move.amount <= 0) ||
+          !validText(move.account, 200, type !== 'recognition') || !validText(move.reference, 160) ||
+          !validText(move.voidReason, 240, false)) fail(label + '转付、手续费或确认记录无效');
+      const currency = move.currency || record.currency;
+      if (typeof currency !== 'string' || !/^[A-Z]{3}$/.test(currency) ||
+          (type !== 'bankFee' && currency !== record.currency)) fail(label + '流水币种无效');
+      if (type === 'feeReceipt' && record.feeMode !== 'separate') fail(label + '扣收手续费已随到账记录入账');
+      if (!move.voidReason && type !== 'recognition') assertCashReference(move.account, currency, move.reference, label, type === 'bankFee');
+      moveIds.add(move.id);
+    }
+    if (record.movements.filter(move => move.type === 'recognition' && !move.voidReason).length > 1) {
+      fail(label + '手续费已经确认');
+    }
+    const balance = agencyBalance83(record, today);
+    if (balance.due < 0 || balance.feeDue < 0) fail(label + '转付或另收手续费超过应结金额');
+  }
+  if (previous.some(record => !seenIds.has(record.id))) fail('代收历史不能删除');
+}
+
+/* 第三方款项使用独立台账，所有金额以原币分为单位。 */
+const agencyMoveNames83 = {payout:'分批转付', feeReceipt:'另收手续费到账', bankFee:'银行费用', recognition:'确认手续费收入'};
+const agencyMoney83 = (currency, amount) => currency + ' ' + fmt(amount);
+const agencyEffective83 = () => Array.isArray(db?.agencyCollections83);
+let agencyMonth83 = '';
+
+function agencyRecord83(id) {
+  return db.agencyCollections83.find(record => record.id === id);
+}
+
+function agencyState83(record) {
+  if (record.voidReason) return '已撤销';
+  if (!record.received) return '待到账确认';
+  const balance = agencyBalance83(record);
+  if (balance.due) return balance.paid ? '部分转付' : '待转付';
+  return balance.feeDue ? '转付完成 · 手续费待收' : '已结清';
+}
+
+function agencySummary83(month) {
+  const hasPeriod = date => !month || date.startsWith(month);
+  const through = month ? month + '-31' : undefined;
+  const currencyTotals = new Map();
+  function totals(currency) {
+    if (!currencyTotals.has(currency)) currencyTotals.set(currency, {inbound:0, payout:0, due:0, cashFee:0, income:0, expense:0});
+    return currencyTotals.get(currency);
+  }
+  for (const record of db.agencyCollections83) {
+    if (!record.received || record.voidReason || (through && record.date > through)) continue;
+    const total = totals(record.currency);
+    const fee = agencyFee83(record);
+    total.due += agencyBalance83(record, through).due;
+    if (hasPeriod(record.date)) {
+      total.inbound += record.amount;
+      if (record.feeMode === 'deduct') total.cashFee += fee;
+    }
+    for (const move of record.movements.filter(move => !move.voidReason && hasPeriod(move.date))) {
+      if (move.type === 'payout') total.payout += move.amount;
+      if (move.type === 'feeReceipt') total.cashFee += move.amount;
+      if (move.type === 'recognition') total.income += fee;
+      if (move.type === 'bankFee') totals(move.currency || record.currency).expense += move.amount;
+    }
+  }
+  return [...currencyTotals].sort(([a],[b]) => a.localeCompare(b));
+}
+
+function agencyOpen83(month = agencyMonth83) {
+  if (!agencyEffective83()) {
+    pop('代收款台账', '<p class="note">当前财务服务尚未提供代收款台账。请先启用配套的财务后台，再登记代收业务。</p>');
+    return;
+  }
+  agencyMonth83 = month;
+  const entries = db.agencyCollections83.filter(record => !month || record.date.startsWith(month) ||
+    record.movements.some(move => move.date.startsWith(month)) ||
+    (record.date <= month + '-31' && agencyBalance83(record, month + '-31').due > 0))
+    .sort((a,b) => b.date.localeCompare(a.date));
+  const summary = table(['币种', '代收入账', '已转付', '期末待转', '已实收手续费', '已确认手续费收入', '银行费用', '手续费净额'],
+    agencySummary83(month).map(([currency, t]) => [currency, ...[t.inbound, t.payout, t.due, t.cashFee, t.income, t.expense, t.income-t.expense].map(fmt)]));
+  const rows = entries.map(record => {
+    const balance = agencyBalance83(record);
+    const money = amount => agencyMoney83(record.currency, amount);
+    return [esc(record.date), esc(record.payer), esc(record.beneficiary), esc(record.reference),
+      money(record.amount), money(balance.fee), money(balance.due), agencyState83(record),
+      btn('查看', 'agencyDetail83(' + JSON.stringify(record.id) + ')')];
+  });
+  pop('代收款台账', '<p class="note">按原币对账。此处的代收及手续费单独汇总，产品销售 KPI 和订单分成沿用原台账。</p>' +
+    '<div class="row">' + field('agencyMonth83', '汇总月份（留空为全部期间）', month, 'month') +
+    btn('＋ 新增代收', 'agencyEdit83()', 'main') + btn('导出 Excel', 'agencyExport83()') + '</div>' +
+    '<h3>银行流水和手续费汇总</h3>' + summary +
+    '<h3>代收登记明细</h3>' + table(['登记 / 到账日', '付款方', '委托方 / 最终收款方', '到账流水号', '登记金额', '约定手续费', '当前待转', '状态', '操作'], rows));
+  $('agencyMonth83').onchange = () => agencyOpen83(val('agencyMonth83'));
+}
+
+function agencyCommit83(record, action) {
+  if (busy || pending) return alert('请先完成上一笔同步');
+  const previous = db.agencyCollections83;
+  const next = previous.some(item => item.id === record.id) ?
+    previous.map(item => item.id === record.id ? record : item) : [...previous, record];
+  try { agencyValidate83(next, previous, today()); } catch (error) { return alert(error.message); }
+  db.agencyCollections83 = next;
+  commit(action, record.id, record.reference).then(() => {
+    if (db && !pending) agencyOpen83();
+  });
+}
+
+function agencyInputMinor83(id) {
+  const value = val(id);
+  if (!cash(value)) throw Error('请把金额或费率填写为非负数字，最多两位小数');
+  return cents(value);
+}
+
+function agencyEdit83(id) {
+  const old = id ? agencyRecord83(id) : null;
+  if (old && (old.received || old.voidReason)) return agencyDetail83(id);
+  const form = '<form id="agencyEditForm83"><div class="grid">' +
+    field('agDate83','登记日期 / 实际到账日期',old?.date || financeDate82(),'date') +
+    field('agPayer83','付款方',old?.payer) +
+    field('agBeneficiary83','委托方 / 最终收款方',old?.beneficiary) +
+    field('agCurrency83','原币（如 USD、HKD）',old?.currency || 'USD') +
+    field('agAmount83','代收金额（原币）',old ? yuan(old.amount) : '') +
+    field('agAccount83','实际收款账户',old?.account) +
+    field('agReference83','收款流水号（确认到账时必填）',old?.reference) +
+    select('agFeeMode83','收费方式',['从代收款扣除','另行收取'],old?.feeMode === 'separate' ? '另行收取' : '从代收款扣除') +
+    select('agFeeType83','计费规则',['按比例','固定金额'],old?.feeType === 'fixed' ? '固定金额' : '按比例') +
+    field('agFee83','手续费率（%）或固定金额（原币）',old ? yuan(old.feeValue) : '') +
+    field('agNote83','备注 / 凭证位置',old?.note) + '</div>' +
+    check8('agReceived83','银行流水已核对，确认实际到账',false) +
+    '<p id="agencyPreview83" class="note">填写金额和手续费率后显示试算。</p>' +
+    '<button class="main" type="submit">保存代收登记</button></form>';
+  pop(id ? '核对代收到账' : '新增代收款', form);
+  const read = () => {
+    const amount = agencyInputMinor83('agAmount83');
+    const feeValue = agencyInputMinor83('agFee83');
+    const feeType = val('agFeeType83') === '按比例' ? 'rate' : 'fixed';
+    const feeMode = val('agFeeMode83') === '另行收取' ? 'separate' : 'deduct';
+    return {id: old?.id || uid(), date:val('agDate83'), payer:val('agPayer83'), beneficiary:val('agBeneficiary83'),
+      account:val('agAccount83'), currency:val('agCurrency83').toUpperCase(), amount, reference:val('agReference83'),
+      note:val('agNote83'), received:$('agReceived83').checked, feeType, feeValue, feeMode, voidReason:'', movements:[]};
+  };
+  const preview = () => {
+    try {
+      const record = read(), fee = agencyFee83(record), payable = agencyBalance83(record).payable;
+      $('agencyPreview83').textContent = '约定手续费 ' + agencyMoney83(record.currency,fee) +
+        ' · 预计转付 ' + agencyMoney83(record.currency,payable) + ' · 银行费用另记';
+    } catch {
+      $('agencyPreview83').textContent = '填写有效的金额和手续费率后显示试算。';
+    }
+  };
+  $('agencyEditForm83').oninput = () => { dirty = true; preview(); };
+  $('agencyEditForm83').onsubmit = event => {
+    event.preventDefault();
+    try { const record = read(); agencyCommit83(record, record.received ? '确认代收到账' : '登记待到账代收'); }
+    catch (error) { alert(error.message); }
+  };
+  preview();
+}
+
+function agencyDetail83(id) {
+  const record = agencyRecord83(id);
+  if (!record) return;
+  const balance = agencyBalance83(record), arg = JSON.stringify(id);
+  const money = amount => agencyMoney83(record.currency, amount);
+  let actions = '';
+  if (!record.voidReason) {
+    if (!record.received) actions += btn('编辑 / 确认到账','agencyEdit83(' + arg + ')','main');
+    else {
+      if (balance.due) actions += btn('登记转付','agencyMove83(' + arg + ',"payout")','main');
+      if (balance.feeDue) actions += btn('登记另收手续费','agencyMove83(' + arg + ',"feeReceipt")');
+      if (balance.fee && !balance.feeIncome) actions += btn('确认手续费收入','agencyMove83(' + arg + ',"recognition")');
+      actions += btn('登记银行费用','agencyMove83(' + arg + ',"bankFee")');
+    }
+    if (!record.movements.some(move => !move.voidReason)) actions += btn('撤销登记','agencyVoid83(' + arg + ')','danger');
+  }
+  const rows = record.movements.map(move => [esc(move.date),agencyMoveNames83[move.type],
+    move.type === 'recognition' ? money(balance.fee) : agencyMoney83(move.currency || record.currency,move.amount),
+    esc(move.account),esc(move.reference),move.voidReason ? '已撤销 · '+esc(move.voidReason) :
+      btn('撤销登记','agencyVoid83(' + arg + ',' + JSON.stringify(move.id) + ')')]);
+  pop('代收详情 · ' + record.beneficiary, '<p class="note">' + esc([agencyState83(record), record.payer,
+    record.account, record.reference, record.date, record.note, record.voidReason].filter(Boolean).join(' · ')) +
+    '</p><div class="grid">' + card('登记金额',money(record.amount),'') +
+    card('应转委托方',money(balance.payable),'已转 ' + money(balance.paid)) +
+    card('当前待转',money(balance.due),record.received ? '' : '确认到账后计入待转余额') +
+    card('约定手续费',money(balance.fee),'实收 ' + money(balance.feeCash) + ' · 确认收入 ' + money(balance.feeIncome)) +
+    '</div><div class="row">' + actions + btn('返回台账','agencyOpen83()') + '</div>' +
+    table(['日期','类型','金额','账户','银行流水号 / 确认依据','操作'],rows));
+}
+
+function agencyMove83(id, type) {
+  const record = agencyRecord83(id);
+  if (!record?.received || record.voidReason || !agencyMoveNames83[type]) return;
+  const recognition = type === 'recognition', balance = agencyBalance83(record);
+  const suggestion = type === 'payout' ? balance.due : type === 'feeReceipt' ? balance.feeDue : 0;
+  pop(agencyMoveNames83[type], '<p class="note">登记已经实际发生的资金变动或手续费收入确认。</p>' +
+    '<form id="agencyMoveForm83"><div class="grid">' + field('agMoveDate83','实际发生日期',financeDate82(),'date') +
+    (recognition ? '' : field('agMoveAmount83','金额（原币）',suggestion ? yuan(suggestion) : '') +
+      field('agMoveAccount83','资金账户',record.account)) +
+    (type === 'bankFee' ? field('agMoveCurrency83','银行费用币种',record.currency) : '') +
+    field('agMoveRef83',recognition ? '收入确认依据' : '银行流水号') +
+    '</div><button type="submit" class="main">保存登记</button></form>');
+  $('agencyMoveForm83').oninput = () => { dirty = true; };
+  $('agencyMoveForm83').onsubmit = event => {
+    event.preventDefault();
+    try {
+      const move = {id:uid(),type,date:val('agMoveDate83'),amount:recognition ? 0 : agencyInputMinor83('agMoveAmount83'),
+        account:recognition ? '' : val('agMoveAccount83'), currency:type === 'bankFee' ? val('agMoveCurrency83').toUpperCase() : record.currency,
+        reference:val('agMoveRef83'),voidReason:''};
+      agencyCommit83({...record,movements:[...record.movements,move]},agencyMoveNames83[type]);
+    } catch (error) { alert(error.message); }
+  };
+}
+
+function agencyVoid83(id, moveId) {
+  const record = clone(agencyRecord83(id));
+  if (!record || record.voidReason) return;
+  const target = moveId ? record.movements.find(move => move.id === moveId) : record;
+  if (!target || target.voidReason) return;
+  const reason = prompt('请输入撤销原因。撤销仅纠正登记，实际退款或转账以银行流水为准。')?.trim();
+  if (!reason) return;
+  target.voidReason = reason;
+  agencyCommit83(record, moveId ? '撤销代收流水登记' : '撤销代收登记');
+}
+
+function agencyExport83() {
+  const book = XLSX.utils.book_new();
+  const rows = [['代收编号','登记 / 到账日','付款方','委托方','收款账户','银行流水号','原币','登记金额','收费方式','约定手续费',
+    '实收手续费','确认收入','应转金额','已转金额','待转金额','状态','撤销原因','备注']];
+  const moves = [['代收编号','流水编号','日期','类型','币种','金额','账户','银行流水号 / 确认依据','撤销原因']];
+  for (const record of db.agencyCollections83) {
+    const b = agencyBalance83(record);
+    rows.push([record.id,record.date,record.payer,record.beneficiary,record.account,record.reference,record.currency,record.amount/100,
+      record.feeMode === 'deduct' ? '从来款扣除' : '另行收取',b.fee/100,b.feeCash/100,b.feeIncome/100,b.payable/100,b.paid/100,b.due/100,
+      agencyState83(record),record.voidReason,record.note]);
+    for (const move of record.movements) {
+      moves.push([record.id,move.id,move.date,agencyMoveNames83[move.type],move.currency || record.currency,
+        (move.type === 'recognition' ? b.fee : move.amount)/100,move.account,move.reference,move.voidReason]);
+    }
+  }
+  for (const [name, data] of [['代收登记',rows],['转付与手续费流水',moves]]) {
+    const sheet = XLSX.utils.aoa_to_sheet(data);
+    sheet['!cols'] = data[0].map(label => ({wch:Math.max(16,label.length*2+4)}));
+    XLSX.utils.book_append_sheet(book,sheet,name);
+  }
+  XLSX.writeFile(book,'SUNLIT_代收台账_'+today()+'.xlsx');
+}
 </script><script>(()=>{if(parent===window)return;function check(){try{parent.postMessage({type:'sunlit9',i:5,pending:!!localStorage.getItem('sunlit-fin8-pending')},'https://ivydeng1987.github.io')}catch{}}check();setInterval(check,4000)})()</script><style>
 @media screen{
 body,button,input,select,textarea,table{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei UI",sans-serif!important;letter-spacing:normal}
